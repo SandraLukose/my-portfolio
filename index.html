@@ -891,13 +891,24 @@ body.honour-open{overflow:hidden!important}
 .eg-ring:has(.eg-card:hover),.eg-ring:has(.eg-card:focus-visible){animation-play-state:paused}
 @keyframes eg-spin{to{transform:rotateY(-360deg)}}
 .eg-card{position:absolute;left:50%;top:46%;width:var(--eg-w);height:calc(var(--eg-w)*.68);margin:calc(var(--eg-w)*-.34) 0 0 calc(var(--eg-w)/-2);padding:0;border:0;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 30px 60px rgba(0,0,0,.6);overflow:hidden;cursor:pointer;text-align:left;font-family:var(--sans);backface-visibility:hidden;transform:rotateY(calc(var(--i)*45deg + 22.5deg)) translateZ(calc(var(--eg-r)*-1));transition:filter .3s ease,box-shadow .3s ease}
-.eg-page-opening{position:fixed;z-index:1200;left:var(--open-x);top:var(--open-y);width:var(--open-w);height:var(--open-h);margin:0;overflow:hidden;border-radius:7px;background:#fff;box-shadow:0 22px 55px #0009;pointer-events:none;transform:rotate(var(--open-tilt,0deg)) scale(.96);transform-origin:center;transition:left .78s cubic-bezier(.2,.8,.2,1),top .78s cubic-bezier(.2,.8,.2,1),width .78s cubic-bezier(.2,.8,.2,1),height .78s cubic-bezier(.2,.8,.2,1),border-radius .55s ease,box-shadow .55s ease,transform .78s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+.eg-gallery .eg-card{transition:filter .5s ease,opacity .5s ease,box-shadow .3s ease}
+.eg-stage{transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
+.eg-gallery.is-choosing .eg-stage{transform:scale(1.07)}
+.eg-gallery.is-choosing .eg-card:not(.is-chosen){filter:blur(4px) brightness(.45);opacity:.5}
+.eg-gallery.is-choosing .eg-card.is-chosen{visibility:hidden}
+.eg-gallery.is-choosing .eg-head,.eg-gallery.is-choosing .eg-quick-nav,.eg-gallery.is-choosing .eg-hint{opacity:0;transition:opacity .35s ease}
+.eg-launch{position:fixed;z-index:10050;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;background:#fff;pointer-events:none;transform-origin:50% 50%;will-change:left,top,width,height,transform,border-radius;}
+.eg-launch-bar{position:relative;flex:none;display:flex;align-items:center;gap:5px;height:22px;padding:0 10px;background:#eee8dc;overflow:hidden;box-sizing:border-box}
+.eg-launch-bar i{width:7px;height:7px;flex:none;border-radius:50%;background:#c9544a}
+.eg-launch-bar i:nth-child(2){background:#e2b85a}.eg-launch-bar i:nth-child(3){background:#86a585}
+.eg-launch-bar em{margin:auto;font:9px var(--mono);font-style:normal;color:#8b7a6a;white-space:nowrap}
+.eg-launch-load{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--a,#bc4b36)}
+.eg-launch-view{position:relative;flex:1;min-height:0;overflow:hidden;background:#e33d32}
+.eg-launch-view iframe{position:absolute;top:0;left:50%;width:1200px;height:760px;margin-left:-600px;border:0;transform-origin:top center;pointer-events:none}
+.eg-launch-glare{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-130%);mix-blend-mode:screen;pointer-events:none}
 .page-explore-button{position:absolute;z-index:7;top:25px;right:clamp(20px,5vw,64px);padding:9px 13px;border:1px solid rgba(255,241,219,.55);border-radius:999px;background:rgba(105,38,33,.3);color:#fff5e4;font:11px var(--mono);cursor:pointer;transition:background .2s,transform .2s}
 .page-explore-button:hover{background:rgba(105,38,33,.58);transform:translateY(-2px)}.page-explore-button:focus-visible{outline:2px solid #f4d58f;outline-offset:3px}
 #photos .page-explore-button{top:80px}
-.eg-page-opening .eg-bar{height:9%;min-height:18px}.eg-page-opening .eg-preview-viewport{height:91%}.eg-page-opening .eg-preview-viewport iframe{pointer-events:none}
-.eg-page-opening.is-opening{left:0;top:0;width:100vw;height:100vh;height:100svh;border-radius:0;box-shadow:none;transform:rotate(0) scale(1)}
-.eg-page-opening.is-leaving{opacity:0}
 .eg-card:hover,.eg-card:focus-visible{filter:brightness(1.12);box-shadow:0 0 0 2px #f2d58f,0 30px 70px rgba(0,0,0,.7);outline:none}
 .eg-bar{display:flex;align-items:center;gap:4px;height:9%;min-height:14px;padding:0 8px;background:#eee8dc}
 .eg-bar i{width:6px;height:6px;border-radius:50%;background:#c9544a}.eg-bar i:nth-child(2){background:#e2b85a}.eg-bar i:nth-child(3){background:#86a585}
@@ -921,7 +932,6 @@ body.honour-open{overflow:hidden!important}
 .eg-quick-link:hover,.eg-quick-link:focus-visible{transform:translateY(-2px);border-color:#f2d58f;background:#5c4a41;outline:none}.eg-quick-link span{color:#e9c978}
 @media(max-width:640px){.eg-head{top:max(30px,env(safe-area-inset-top,0px))}.eg-head span{font-size:8px}.eg-hint{font-size:9px;padding:0 12px}.eg-close{top:12px;right:12px;width:38px;height:38px}.eg-quick-nav{justify-content:flex-start;gap:5px;width:96vw}.eg-quick-link{font-size:8px;padding:6px 8px}.page-explore-button{top:15px;right:12px;padding:8px 10px;font-size:9px}#photos .page-explore-button{top:80px}}
 @media(prefers-reduced-motion:reduce){.eg-ring{animation:none}.eg-white.is-on{animation:none}.eg-gallery{transition:none}}
-@media(prefers-reduced-motion:reduce){.eg-page-opening{transition:none}.eg-page-opening.is-opening{left:0;top:0;width:100vw;height:100svh;transform:none}}
 /* Every Explore card opens as its own full-screen page */
 #skills.is-standalone-page,#education.is-standalone-page,#journey.is-standalone-page,#milestones.is-standalone-page,#beyondScreen.is-standalone-page,#letsConnect.is-standalone-page{position:fixed!important;inset:0!important;z-index:1001;width:100vw!important;height:100vh!important;height:100svh!important;min-height:100svh!important;max-height:none!important;margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;border:0!important}
 .skills-back{position:fixed!important;top:16px;left:clamp(14px,3vw,36px);z-index:20;background:rgba(58,27,23,.82)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -1018,7 +1028,346 @@ body.honour-open{overflow:hidden!important}
 .milestones-section .milestone-pin{top:13px;left:50%;width:15px;height:15px}
 .milestones-section .milestones-ending{margin-top:16px}
 @media(max-width:700px){.milestones-section .milestones-grid{height:310px;width:100%!important}.milestones-section .milestones-grid .milestone-card{grid-template-columns:92px minmax(0,1fr);gap:14px;width:min(440px,76vw);min-height:205px;padding:15px}.milestones-section .milestone-art{min-height:155px;border-width:6px}.milestones-section .milestone-art span{font-size:36px}.milestones-section .milestone-art small{font-size:12px}.milestones-section .milestone-copy h3{font-size:20px}.milestones-section .milestone-copy>p{font-size:12px}.milestones-section .milestone-category{font-size:8px}.milestones-section .milestone-card.is-side-left{transform:translate(-112%,-50%) scale(.65) rotate(-5deg)!important;opacity:.55}.milestones-section .milestone-card.is-side-right{transform:translate(12%,-50%) scale(.65) rotate(5deg)!important;opacity:.55}.milestones-section .milestone-card.is-far-left{transform:translate(-160%,-50%) scale(.48) rotate(-9deg)!important;opacity:.18}.milestones-section .milestone-card.is-far-right{transform:translate(60%,-50%) scale(.48) rotate(9deg)!important;opacity:.18}}
-@media(prefers-reduced-motion:reduce){.milestones-section .milestones-grid .milestone-card{transition:none!important;filter:none!important}}</style>
+@media(prefers-reduced-motion:reduce){.milestones-section .milestones-grid .milestone-card{transition:none!important;filter:none!important}}/* Restore the warm beige, rust and persimmon portfolio palette */
+#milestones.milestones-section{background:#f3e0c5!important;background-image:radial-gradient(rgba(139,59,45,.1) .8px,transparent .9px),radial-gradient(ellipse at 18% 20%,rgba(236,164,112,.22),transparent 42%),radial-gradient(ellipse at 82% 78%,rgba(191,82,54,.1),transparent 45%)!important;color:#633a30!important;border-top:1px solid #d7b28c!important}
+#milestones .milestone-bg path{stroke:#a34b38!important;stroke-width:3!important;opacity:.24!important}
+#milestones .milestone-bg circle{fill:#a34b38!important;opacity:.24!important}
+#milestones .milestone-bg .ring{fill:none!important;stroke:#a34b38!important;opacity:.28!important}
+#milestones .milestones-header h2{color:#71352e!important}
+#milestones .milestones-header h2 em{color:#a64735!important}
+#milestones .milestones-kicker{color:#864332!important}
+#milestones .milestones-intro{color:#765246!important}
+#milestones .milestones-grid .milestone-card{border-color:#d89b6b!important;background:linear-gradient(135deg,#fff7e8 0%,#f4ddbf 100%)!important;box-shadow:0 20px 48px rgba(108,50,34,.2),0 5px 12px rgba(108,50,34,.1)!important}
+#milestones .milestones-grid .milestone-card:nth-of-type(3n+2){background:linear-gradient(135deg,#fff4e6 0%,#f3d3bd 100%)!important}
+#milestones .milestones-grid .milestone-card:nth-of-type(3n){background:linear-gradient(135deg,#fff8e9 0%,#efd8ae 100%)!important}
+#milestones .milestone-art,#milestones .milestone-art-team,#milestones .milestone-art-project,#milestones .milestone-art-fest,#milestones .milestone-art-camp,#milestones .milestone-art-hosting,#milestones .milestone-art-github,#milestones .milestone-art-python,#milestones .milestone-art-ai,#milestones .milestone-art-future{background:#efc68e!important;border-color:#fff7e7!important}
+#milestones .milestone-copy h3{color:#78372f!important}
+#milestones .milestone-copy>p{color:#684d40!important}
+#milestones .milestone-category{color:#a4503c!important}
+#milestones .milestones-ending{color:#71493d!important}/* Terracotta milestone backdrop with readable cream cards */
+#milestones.milestones-section{background:#b84a36!important;background-image:radial-gradient(rgba(255,235,208,.13) .8px,transparent .95px),radial-gradient(ellipse at 16% 18%,rgba(240,169,113,.15),transparent 40%),radial-gradient(ellipse at 86% 82%,rgba(119,36,31,.12),transparent 44%)!important;color:#fff2df!important;border-top:1px solid rgba(255,237,213,.35)!important}
+#milestones .milestone-bg path{stroke:#f6d3a1!important;opacity:.18!important}
+#milestones .milestone-bg circle{fill:#f6d3a1!important;opacity:.2!important}
+#milestones .milestone-bg .ring{stroke:#f6d3a1!important;opacity:.22!important}
+#milestones .milestones-header h2{color:#fff2df!important}
+#milestones .milestones-header h2 em{color:#ffd27c!important}
+#milestones .milestones-kicker,#milestones .milestones-intro{color:#ffe4bb!important}
+#milestones .milestones-kicker:before,#milestones .milestones-kicker:after{background:rgba(255,228,187,.58)!important}
+#milestones .milestones-grid .milestone-card,#milestones .milestones-grid .milestone-card:nth-of-type(3n+2),#milestones .milestones-grid .milestone-card:nth-of-type(3n){border-color:#e4b57c!important;background:linear-gradient(135deg,#fff8e9 0%,#f2dfc3 100%)!important;box-shadow:0 20px 48px rgba(65,24,21,.3),0 5px 12px rgba(65,24,21,.18)!important}
+#milestones .milestone-art,#milestones .milestone-art-team,#milestones .milestone-art-project,#milestones .milestone-art-fest,#milestones .milestone-art-camp,#milestones .milestone-art-hosting,#milestones .milestone-art-github,#milestones .milestone-art-python,#milestones .milestone-art-ai,#milestones .milestone-art-future{background:#f0cf9d!important;border-color:#fff8e8!important}
+#milestones .milestone-copy h3{color:#71352e!important}
+#milestones .milestone-copy>p{color:#514039!important}
+#milestones .milestone-category{color:#a34b38!important}
+#milestones .milestones-ending{color:#ffe3bb!important}/* White milestone canvas with terracotta collage cards */
+#milestones.milestones-section{background:#fff!important;background-image:radial-gradient(rgba(145,70,51,.07) .8px,transparent .95px),linear-gradient(135deg,#fff 0%,#fffaf3 100%)!important;color:#683b31!important;border-top:1px solid #ead8c7!important}
+#milestones .milestone-bg path{stroke:#b65a43!important;opacity:.22!important}
+#milestones .milestone-bg circle{fill:#b65a43!important;opacity:.2!important}
+#milestones .milestone-bg .ring{stroke:#b65a43!important;opacity:.22!important}
+#milestones .milestones-header h2{color:#71352e!important}
+#milestones .milestones-header h2 em{color:#a64735!important}
+#milestones .milestones-kicker{color:#864332!important}
+#milestones .milestones-intro{color:#765246!important}
+#milestones .milestones-kicker:before,#milestones .milestones-kicker:after{background:rgba(134,67,50,.42)!important}
+#milestones .milestones-grid .milestone-card,#milestones .milestones-grid .milestone-card:nth-of-type(3n+2),#milestones .milestones-grid .milestone-card:nth-of-type(3n){border-color:#963b2d!important;background:linear-gradient(140deg,#c9553c 0%,#a93e31 100%)!important;box-shadow:0 20px 48px rgba(86,35,28,.24),0 5px 12px rgba(86,35,28,.14)!important}
+#milestones .milestone-art,#milestones .milestone-art-team,#milestones .milestone-art-project,#milestones .milestone-art-fest,#milestones .milestone-art-camp,#milestones .milestone-art-hosting,#milestones .milestone-art-github,#milestones .milestone-art-python,#milestones .milestone-art-ai,#milestones .milestone-art-future{background:#efc987!important;border-color:#fff0d7!important}
+#milestones .milestone-copy h3{color:#fff1df!important}
+#milestones .milestone-copy>p{color:#fff0dc!important}
+#milestones .milestone-category{color:#ffcf91!important}
+#milestones .milestones-ending{color:#71493d!important}/* Keep every Wall of Honour photo inside the fullscreen frame */
+#honourView:fullscreen .honour-heading{top:4%!important;font-size:clamp(48px,7vw,96px)!important;line-height:.82!important}
+#honourView:fullscreen .honour-stage{height:min(50vh,500px)!important;margin-top:72px!important}
+#honourView:fullscreen .honour-card{top:50%!important;width:clamp(150px,18vw,260px)!important;height:clamp(180px,23vh,250px)!important}
+#honourView:fullscreen .honour-controls{bottom:2.5%!important}
+#honourView:fullscreen .honour-play{top:50%!important}/* Fit the Wall of Honour to short screens as well as element fullscreen */
+#honourView .honour-heading{top:3%!important;font-size:clamp(46px,7vw,104px)!important;line-height:.84!important}
+#honourView .honour-stage{height:min(48vh,440px)!important;margin-top:clamp(52px,8vh,82px)!important}
+#honourView .honour-card{top:50%!important;width:clamp(145px,18vw,250px)!important;height:clamp(170px,24vh,235px)!important}
+#honourView .honour-controls{bottom:2.5%!important}
+#honourView .honour-play{top:50%!important}
+@media(max-width:700px){#honourView .honour-heading{top:4%!important;font-size:clamp(44px,11vw,76px)!important}#honourView .honour-stage{height:min(44vh,360px)!important;margin-top:clamp(58px,10vh,90px)!important}#honourView .honour-card{width:clamp(118px,31vw,180px)!important;height:clamp(150px,25vh,210px)!important}}/* Terracotta Wall of Honour backdrop with crisp white photo cards */
+#honourView.honour-view{background-color:#b74735!important;background-image:radial-gradient(rgba(255,238,215,.13) .8px,transparent .95px),linear-gradient(90deg,transparent 0 20%,rgba(117,37,34,.13) 20% 50%,transparent 50% 52%,rgba(117,37,34,.1) 52% 92%,transparent 92%),linear-gradient(135deg,#c04d38 0%,#ae4032 55%,#b84935 100%)!important;background-size:14px 14px,100% 100%,100% 100%!important;color:#fff5e6!important}
+#honourView .honour-heading{color:#fff5e6!important;text-shadow:0 5px 22px rgba(78,27,25,.25)!important}
+#honourView .honour-card{background:#fff!important;border:5px solid #fff!important;box-shadow:0 22px 48px rgba(70,25,23,.28)!important}
+#honourView .honour-card:hover{box-shadow:0 27px 58px rgba(70,25,23,.38)!important}
+#honourView .honour-stage:before{border-color:rgba(255,239,218,.4)!important;box-shadow:0 -16px 0 -15px rgba(255,239,218,.28),0 16px 0 -15px rgba(255,239,218,.28)!important}
+#honourView .honour-controls{color:#fff1df!important}/* Give the Wall of Honour a visible Explore control and keep its orbit clear of photos */
+#honourView #honourExplorePage{position:absolute!important;top:24px!important;right:clamp(20px,5vw,64px)!important;z-index:1101!important}
+#honourView #honourStage:before{top:50%!important;width:110%!important;height:86%!important;transform:translate(-50%,-50%) rotate(-5deg)!important;opacity:.35!important}
+#honourView #honourStage .honour-card{z-index:2}
+#honourView #honourStage .honour-card[style*="z-index: 0"]{z-index:1!important}/* Stronger, uppercase Wall of Honour title */
+#honourView .honour-heading{top:2.5%!important;font-size:clamp(66px,11vw,176px)!important;line-height:.8!important;letter-spacing:-.075em!important;text-transform:uppercase!important;width:min(1100px,94vw)!important}
+@media(max-width:700px){#honourView .honour-heading{top:3%!important;font-size:clamp(46px,12vw,82px)!important;line-height:.82!important;letter-spacing:-.065em!important}}/* Let the page picker sit above the Wall of Honour, with the orbit behind every photo */
+#exploreGallery{z-index:12000!important}
+#egWhite{z-index:11999!important}
+#honourView #honourStage{isolation:isolate!important}
+#honourView #honourStage:before{z-index:0!important}
+/* Creative motion for the Things I Have Built project cards */
+#honourView.show-projects .things-project-card{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform,box-shadow;animation:project-card-arrive .72s cubic-bezier(.2,.82,.2,1) both;animation-delay:0ms}
+#honourView.show-projects .things-project-card:nth-child(2){animation-delay:110ms}
+#honourView.show-projects .things-project-heading{overflow:hidden}
+#honourView.show-projects .things-project-heading:after{content:'✦';position:absolute;right:60px;top:24px;color:#d87950;font-size:23px;opacity:.7;animation:project-spark-drift 3.5s ease-in-out infinite}
+#honourView.show-projects .things-project-no{transition:color .3s ease,transform .3s ease}
+#honourView.show-projects .things-project-card:hover .things-project-no{color:rgba(120,44,42,.2)!important;transform:translateY(-4px) scale(1.06)}
+#honourView.show-projects .things-project-card:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.22) 46%,transparent 68%);transform:translateX(-120%);transition:transform .8s ease}
+#honourView.show-projects .things-project-card:hover:after{transform:translateX(120%)}
+@keyframes project-card-arrive{from{opacity:.35;transform:perspective(900px) translateY(26px) rotateX(5deg) scale(.97)}to{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1)}}
+@keyframes project-spark-drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(24deg)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#honourView.show-projects .things-project-card{transition:transform .24s ease,box-shadow .24s ease}#honourView.show-projects .things-project-card:hover{transform:perspective(1000px) rotateX(var(--project-tilt-y,0deg)) rotateY(var(--project-tilt-x,0deg)) translateY(-7px);box-shadow:0 26px 58px rgba(88,55,35,.23)!important}}
+@media(prefers-reduced-motion:reduce){#honourView.show-projects .things-project-card,#honourView.show-projects .things-project-heading:after{animation:none!important;transition:none!important}}/* A miniature scrapbook preview for the portfolio project */
+.portfolio-preview{position:relative;display:flex;flex-direction:column;gap:9px;padding:18px 19px 14px!important;background:linear-gradient(135deg,#f6dfbd,#e9c99c)!important;color:#71372e;overflow:hidden}
+.portfolio-browser{display:flex;align-items:center;gap:12px;padding:7px 9px;border:1px solid rgba(117,57,45,.18);border-radius:7px;background:rgba(255,250,239,.78);font:8px var(--mono,monospace);color:#805242}
+.portfolio-browser>span{color:#bd5943;letter-spacing:.08em}.portfolio-browser>b{font-weight:500}
+.portfolio-hero-preview{position:relative;flex:1;min-height:88px;padding:13px 15px;border-radius:9px;background:linear-gradient(115deg,#b84735,#85362f);color:#fff2df;overflow:hidden}
+.portfolio-hero-preview:after{content:'';position:absolute;right:-25px;bottom:-58px;width:170px;height:130px;border:1px solid rgba(255,237,209,.3);border-radius:50%;box-shadow:0 0 0 12px rgba(255,237,209,.07),0 0 0 25px rgba(255,237,209,.05)}
+.portfolio-hero-preview small{display:block;font:7px var(--mono,monospace);letter-spacing:.12em;color:#f8d8a9}.portfolio-hero-preview strong{display:block;margin-top:8px;font:700 22px/.9 Georgia,serif;letter-spacing:-.04em}.portfolio-hero-preview em{color:#ffd480;font-style:italic}
+.portfolio-photo-stamp{position:absolute;right:22%;top:22%;color:#ffd480;font-size:40px;animation:project-spark-drift 3.5s ease-in-out infinite}
+.portfolio-preview-pages{display:flex;justify-content:space-between;gap:5px}.portfolio-preview-pages span{padding:5px 7px;border:1px solid rgba(132,69,50,.22);border-radius:999px;background:rgba(255,250,239,.7);color:#75493a;font:7px var(--mono,monospace);letter-spacing:.06em}
+.portfolio-project-card{grid-column:1/-1;width:min(100%,calc(50% - 12px))!important;justify-self:center}
+@media(max-width:760px){.portfolio-project-card{width:100%!important}.portfolio-preview{height:160px!important;padding:12px!important}.portfolio-hero-preview strong{font-size:19px}}/* Keep project navigation in its own header row, clear of project titles */
+#honourView.show-projects .things-topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:14px!important}
+#honourView.show-projects .things-topbar .things-back{justify-self:start}
+#honourView.show-projects .things-topbar .things-index{justify-self:center;white-space:nowrap}
+#honourView.show-projects .things-topbar #honourExplorePage{position:static!important;top:auto!important;right:auto!important;justify-self:end;padding:9px 13px!important;border-color:#c9ab82!important;background:#782c2a!important;color:#fff5e4!important;white-space:nowrap;box-shadow:0 3px 0 rgba(89,39,32,.18)!important}
+#honourView.show-projects .things-topbar #honourExplorePage:hover{transform:translateY(-2px)!important;background:#963b32!important}
+@media(max-width:560px){#honourView.show-projects .things-topbar{grid-template-columns:1fr auto!important;gap:8px!important;padding:10px 11px!important}#honourView.show-projects .things-topbar .things-index{display:none!important}#honourView.show-projects .things-topbar #honourExplorePage{font-size:9px!important;padding:8px 10px!important}}
+/* A browsable scrapbook of the portfolio's shared photos */
+.beyond-photo-archive{margin:42px auto 0;padding-top:30px;border-top:1px dashed #bda985}
+.beyond-photo-archive>header{max-width:720px;margin:0 auto 24px;text-align:center}
+.beyond-photo-archive>header>span{font:9px var(--mono,monospace);letter-spacing:.18em;color:#9a5949}
+.beyond-photo-archive h3{margin:9px 0;color:#583d35;font:clamp(29px,5vw,46px)/1 Georgia,serif;letter-spacing:-.04em}
+.beyond-photo-archive h3 em{color:#a84c3b;font-weight:400}
+.beyond-photo-archive>header p{margin:0;color:#786457;font:14px/1.55 Arial,sans-serif}
+.beyond-archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:19px;align-items:start}
+.beyond-archive-photo{--tilt:0deg;position:relative;min-width:0;margin:0;padding:8px 8px 12px;background:#fffaf0;border:1px solid #dec9a9;box-shadow:0 8px 17px rgba(69,42,30,.16);transform:rotate(var(--tilt));transition:transform .3s ease,box-shadow .3s ease;animation:archive-photo-in .55s both}
+.beyond-archive-photo:nth-child(4n+1){--tilt:-1.3deg}.beyond-archive-photo:nth-child(4n+2){--tilt:1.1deg}.beyond-archive-photo:nth-child(4n+3){--tilt:.5deg}.beyond-archive-photo:nth-child(4n){--tilt:-.7deg}
+.beyond-archive-photo:hover{z-index:2;transform:translateY(-5px) rotate(0) scale(1.025);box-shadow:0 15px 27px rgba(69,42,30,.22)}
+.beyond-archive-photo img{display:block;width:100%;height:190px;object-fit:cover;background:#e7ddcb}
+.beyond-archive-photo figcaption{display:flex;flex-direction:column;gap:5px;padding:10px 3px 0;color:#624c41}
+.beyond-archive-photo figcaption span{font:8px var(--mono,monospace);letter-spacing:.14em;color:#b4634d}
+.beyond-archive-photo figcaption b{font:italic 15px/1.2 Georgia,serif;font-weight:500}
+@keyframes archive-photo-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@media(max-width:560px){.beyond-photo-archive{margin-top:30px;padding-top:22px}.beyond-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.beyond-archive-photo{padding:5px 5px 9px}.beyond-archive-photo img{height:140px}.beyond-archive-photo figcaption{gap:4px;padding-top:8px}.beyond-archive-photo figcaption span{font-size:7px}.beyond-archive-photo figcaption b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.beyond-archive-photo{animation:none!important;transition:none!important}}
+/* Keep the front-page About Me action above decorative layers and respond to pointer/touch input */
+#openAbout{position:relative!important;z-index:40!important;pointer-events:auto!important;touch-action:manipulation}
+/* Wall of Honour navigation: direct routes to the intro and page picker */
+#honourView .honour-navigation{position:absolute;top:22px;left:clamp(14px,4vw,32px);right:clamp(14px,4vw,32px);z-index:31;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#honourView .honour-navigation .honour-nav-button,#honourView .honour-navigation #honourWallExplorePage{position:relative!important;top:auto!important;right:auto!important;left:auto!important;z-index:1;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid rgba(255,241,219,.7);border-radius:999px;font:11px var(--mono,monospace);letter-spacing:.03em;cursor:pointer;box-shadow:0 4px 12px rgba(74,31,25,.15);transition:transform .2s ease,background .2s ease}
+#honourView .honour-navigation .honour-nav-button{background:#782c2a;color:#fff5e4}
+#honourView .honour-navigation #honourWallExplorePage{background:#f6efdf!important;border-color:#cdb99b!important;color:#782c2a!important}
+#honourView .honour-navigation .honour-nav-button:hover,#honourView .honour-navigation #honourWallExplorePage:hover{transform:translateY(-2px)!important}
+@media(max-width:640px){#honourView .honour-navigation{top:14px;left:12px;right:12px}#honourView .honour-navigation .honour-nav-button,#honourView .honour-navigation #honourWallExplorePage{padding:9px 11px;font-size:9px}}
+/* Beyond the code: interactive scrapbook chapters and scattered keepsakes */
+.beyond-side-quests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 auto 28px}
+.beyond-side-quest{position:relative;min-height:124px;padding:16px 14px 18px;text-align:left;border:1px solid #dec9a9;background:#fffaf0;color:#634c40;box-shadow:0 5px 0 rgba(115,70,43,.12);cursor:pointer;transform:rotate(var(--quest-tilt,0deg));transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.beyond-side-quest:nth-child(odd){--quest-tilt:-1deg}.beyond-side-quest:nth-child(even){--quest-tilt:1.1deg}.beyond-side-quest span{display:block;margin-bottom:9px;color:#aa604c;font:8px var(--mono,monospace);letter-spacing:.12em}.beyond-side-quest strong{display:block;color:#65352e;font:italic 18px/1.1 Georgia,serif}.beyond-side-quest small{display:block;margin-top:7px;color:#806a5b;font:11px/1.4 Arial,sans-serif}.beyond-side-quest i{position:absolute;top:10px;right:11px;color:#ce704f;font:18px Georgia,serif}.beyond-side-quest:hover,.beyond-side-quest:focus-visible{z-index:1;background:#fff3da;transform:translateY(-5px) rotate(0) scale(1.025);box-shadow:0 11px 19px rgba(90,55,38,.16)}
+.beyond-filter-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 10px}.beyond-filter-bar button,.beyond-shuffle{padding:9px 12px;border:1px solid #cdb99b;border-radius:999px;background:#fbf4e5;color:#71423a;font:10px var(--mono,monospace);cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease}.beyond-filter-bar button[aria-pressed="true"]{background:#9c4638;border-color:#9c4638;color:#fff7e9}.beyond-filter-bar button:hover,.beyond-shuffle:hover{transform:translateY(-2px)}.beyond-shuffle{background:#e8c56d;border-color:#d2a942;color:#61392f;font-weight:700}.beyond-shuffle span{display:inline-block;margin-left:5px;font-size:15px}.beyond-photo-count{margin:9px auto 0!important;color:#947b68!important;font:9px var(--mono,monospace)!important;letter-spacing:.05em}
+.beyond-archive-grid{gap:25px 20px}.beyond-archive-photo{padding:8px 8px 14px;transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}.beyond-archive-photo:nth-child(4n+1){--tilt:-2deg}.beyond-archive-photo:nth-child(4n+2){--tilt:1.6deg}.beyond-archive-photo:nth-child(4n+3){--tilt:.8deg}.beyond-archive-photo:nth-child(4n){--tilt:-1.2deg}.beyond-archive-photo[hidden],.film-frame[hidden]{display:none!important}.beyond-archive-photo:before{content:"";position:absolute;z-index:1;top:-7px;left:calc(50% - 31px);width:62px;height:17px;background:rgba(218,183,99,.68);transform:rotate(-4deg)}.beyond-archive-photo:nth-child(3n+2):before{background:rgba(126,168,159,.65);transform:rotate(4deg)}.beyond-archive-photo:hover{transform:translateY(-7px) rotate(0) scale(1.035)}
+@media(max-width:760px){.beyond-side-quests{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.beyond-side-quest{min-height:112px;padding:13px 11px}.beyond-side-quest strong{font-size:16px}.beyond-side-quest small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.beyond-side-quest,.beyond-archive-photo,.beyond-filter-bar button,.beyond-shuffle{transition:none!important}}
+/* A warmer, clearer final invitation */
+#letsConnect.connect-section{display:block!important;min-height:0!important;margin:64px 0 28px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.connect-contact-card{position:relative;isolation:isolate;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;min-height:590px;padding:clamp(28px,5vw,72px);overflow:hidden;border:1px solid rgba(125,61,48,.24);border-radius:8px;background:linear-gradient(135deg,#fff9ee 0%,#f5e8d1 100%);box-shadow:0 20px 44px rgba(75,44,31,.14)}
+.connect-contact-card:before{content:"";position:absolute;z-index:-1;right:-90px;top:-115px;width:440px;height:440px;border:1px solid rgba(166,84,62,.16);border-radius:50%;box-shadow:0 0 0 26px rgba(166,84,62,.035),0 0 0 54px rgba(166,84,62,.025)}
+.connect-copy{position:relative;z-index:2;max-width:540px}.connect-kicker{display:inline-block;color:#a35341;font:9px var(--mono,monospace);letter-spacing:.19em}.connect-copy h2{margin:17px 0 18px;color:#6f302c;font:clamp(42px,6vw,76px)/.96 Georgia,serif;letter-spacing:-.055em}.connect-copy h2 em{color:#bc6847;font-weight:400}.connect-copy>p{max-width:420px;margin:0;color:#715e51;font:16px/1.7 Arial,sans-serif}.connect-email-cta{display:inline-flex;align-items:center;gap:24px;margin-top:25px;padding:14px 20px;border-radius:999px;background:#8f3c32;color:#fff8ec;text-decoration:none;font:600 13px var(--mono,monospace);box-shadow:0 5px 0 #602c28;transition:transform .2s ease,box-shadow .2s ease}.connect-email-cta:hover{transform:translateY(-3px);box-shadow:0 8px 0 #602c28}.connect-email-cta span{font-size:18px}.connect-address{display:block;margin-top:13px;color:#846d5c;font:10px var(--mono,monospace)}
+.connect-socials{display:flex;flex-wrap:wrap;gap:9px;margin-top:29px}.connect-socials>a{display:grid;grid-template-columns:31px 1fr;column-gap:9px;align-items:center;min-width:160px;padding:9px 11px;border:1px solid #dfcdb0;border-radius:4px;background:rgba(255,252,245,.76);color:#603b34;text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease}.connect-socials>a:hover{transform:translateY(-3px);border-color:#bd795e;background:#fffaf0}.connect-socials>a>span{grid-row:span 2;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#ead5b3;color:#833b32;font:bold 15px Arial,sans-serif}.connect-socials>a>b{font:600 11px Arial,sans-serif}.connect-socials>a>i{color:#927b69;font:9px Arial,sans-serif}
+.connect-visual{position:relative;min-height:445px;display:grid;place-items:center}.connect-photo-card{position:relative;width:min(290px,68%);margin:-22px 25px 0 0;padding:10px 10px 38px;background:#fffdf6;box-shadow:0 17px 32px rgba(60,39,29,.2);transform:rotate(4deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.connect-photo-card:hover{transform:rotate(0) translateY(-6px)}.connect-photo-card img{display:block;width:100%;height:285px;object-fit:cover;object-position:center 42%}.connect-photo-card figcaption{position:absolute;bottom:11px;left:8px;right:8px;text-align:center;color:#82483c;font:italic 15px var(--hand,cursive)}.connect-photo-tape{position:absolute;z-index:2;top:-11px;left:calc(50% - 40px);width:80px;height:22px;background:rgba(217,183,98,.7);transform:rotate(-5deg)}.connect-sticky-note{position:absolute;right:0;bottom:11px;width:min(230px,60%);padding:18px;background:#f0d47c;border:1px solid #d7b75e;box-shadow:5px 7px 0 rgba(102,65,37,.14);transform:rotate(-4deg);transition:transform .3s ease}.connect-sticky-note:hover{transform:rotate(0) translateY(-4px)}.connect-sticky-note>span{display:block;color:#87583c;font:8px var(--mono,monospace);letter-spacing:.14em}.connect-sticky-note strong{display:block;margin:9px 0;color:#65372f;font:italic 19px/1.2 Georgia,serif}.connect-sticky-note i{color:#855746;font:italic 13px var(--hand,cursive)}.connect-orbit-note{position:absolute;z-index:2;color:#a35440;font:9px var(--mono,monospace);letter-spacing:.12em;text-align:center}.orbit-note-one{top:24px;right:10px;transform:rotate(8deg)}.orbit-note-two{left:3px;top:47%;font:20px Georgia,serif;transform:rotate(-12deg)}.connect-footer{grid-column:1/-1;padding-top:20px;border-top:1px dashed #cdb99b;color:#795f4e;text-align:center;font:italic 15px Georgia,serif}.connect-footer span{display:block;margin-top:5px;color:#9a6b55;font:10px var(--mono,monospace);letter-spacing:.06em}
+@media(max-width:760px){.connect-contact-card{grid-template-columns:1fr;gap:16px;min-height:0;padding:30px 22px}.connect-copy{text-align:center;margin:auto}.connect-copy>p{margin:auto}.connect-socials{justify-content:center}.connect-visual{min-height:390px}.connect-photo-card{width:min(260px,68%);margin-right:15px}.connect-photo-card img{height:250px}.connect-sticky-note{right:0;bottom:0}.connect-footer{margin-top:6px}}
+@media(max-width:480px){#letsConnect.connect-section{margin-top:40px!important}.connect-contact-card{padding:26px 15px}.connect-copy h2{font-size:clamp(38px,11vw,52px)}.connect-copy>p{font-size:14px}.connect-email-cta{margin-top:19px}.connect-socials{display:grid;grid-template-columns:1fr 1fr}.connect-socials>a{min-width:0;padding:8px 7px;grid-template-columns:25px 1fr;column-gap:6px}.connect-socials>a>span{width:24px;height:24px;font-size:13px}.connect-socials>a>b{font-size:10px}.connect-socials>a>i{font-size:8px}.connect-visual{min-height:340px}.connect-photo-card{width:66%;padding:8px 8px 34px}.connect-photo-card img{height:218px}.connect-sticky-note{width:60%;padding:13px}.connect-sticky-note strong{font-size:16px}.orbit-note-one{right:0;top:9px}.orbit-note-two{left:-4px;top:44%}.connect-address{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.connect-photo-card,.connect-sticky-note,.connect-socials>a,.connect-email-cta{transition:none!important}}
+#letsConnect .connect-copy{text-align:left!important;margin:0!important}#letsConnect .connect-socials{position:relative!important;inset:auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:9px!important;margin:29px 0 0!important}#letsConnect .connect-footer{position:relative!important;inset:auto!important;width:auto!important;margin:0!important;padding:20px 0 0!important}
+/* Connect page as a line of hanging scrapbook contact cards */
+#letsConnect.connect-section{margin:64px 0 28px!important;padding:0!important;overflow:visible!important;background:transparent!important;box-shadow:none!important}
+#letsConnect .connect-contact-card{display:block!important;min-height:0!important;padding:clamp(24px,5vw,58px) clamp(16px,4vw,44px) 28px!important;overflow:hidden;border:1px solid rgba(125,61,48,.24);border-radius:8px;background:linear-gradient(135deg,#fff9ee,#f4e6d1);box-shadow:0 20px 44px rgba(75,44,31,.14)}
+#letsConnect .connect-hanging-intro{max-width:850px;margin:0 auto 12px;text-align:left}
+#letsConnect .connect-hanging-intro>span{color:#9b5948;font:9px var(--mono,monospace);letter-spacing:.18em}
+#letsConnect .connect-hanging-intro h2{margin:12px 0 8px;color:#262326;font:clamp(37px,6vw,72px)/.98 Arial,sans-serif;font-weight:500;letter-spacing:-.065em}
+#letsConnect .connect-hanging-intro h2 em{color:#8c82b8;font-style:normal}
+#letsConnect .connect-hanging-intro p{margin:0;color:#75695e;font:14px/1.5 Arial,sans-serif}
+#letsConnect .connect-card-board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:start;width:min(1160px,100%);margin:30px auto 0;padding-top:68px}
+#letsConnect .connect-board-wire{position:absolute;left:3%;right:3%;top:34px;height:2px;background:#bdb6aa;transform:rotate(-.8deg)}
+#letsConnect .connect-hanging-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:315px;padding:13px 13px 14px;border:1px solid #dedbd6;border-radius:16px;background:linear-gradient(150deg,#fff 0%,#f7f7f5 70%,#f1efec);box-shadow:0 10px 24px rgba(42,37,33,.1);color:#2d2a2c;text-decoration:none;transform:rotate(var(--card-tilt,0deg));transform-origin:50% -55px;animation:connect-card-drop .65s cubic-bezier(.2,.8,.2,1) var(--card-delay,0ms) both;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+#letsConnect .connect-hanger{position:absolute;left:50%;top:-68px;width:2px;height:58px;background:#bbb6ad;transform:translateX(-50%)}
+#letsConnect .connect-hanger i{position:absolute;left:50%;bottom:-5px;width:11px;height:11px;border:2px solid #b9b3aa;border-radius:50%;background:#f8f6f1;transform:translateX(-50%)}
+#letsConnect .connect-card-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:12px;color:#9a948e;font:7px var(--mono,monospace);letter-spacing:.09em}
+#letsConnect .connect-card-meta span:last-child{color:#b05d49;font-size:11px}
+#letsConnect .connect-profile-photo{display:block;width:100%;height:132px;object-fit:cover;object-position:center 39%;border-radius:10px;background:#e9ddcc}
+#letsConnect .connect-hanging-card h3{margin:13px 0 4px;color:#392d2c;font:600 clamp(17px,1.5vw,21px)/1.05 Arial,sans-serif;letter-spacing:-.035em}
+#letsConnect .connect-hanging-card p{margin:0;color:#756a63;font:11px/1.45 Arial,sans-serif}
+#letsConnect .connect-card-note{display:block;margin-top:auto;padding-top:14px;color:#a45e4b;font:italic 12px var(--hand,cursive)}
+#letsConnect .connect-card-icon{display:grid;place-items:center;width:100%;height:132px;border-radius:10px;background:#f0e8f0;color:#b04d9e;font:62px Arial,sans-serif}
+#letsConnect .connect-hanging-card:nth-of-type(3) .connect-card-icon{background:#e8edf7;color:#3976a7}
+#letsConnect .connect-hanging-card:nth-of-type(4) .connect-card-icon{background:#f8e8d8;color:#bc6754}
+#letsConnect .connect-hanging-card:nth-of-type(5) .connect-card-icon{background:#e7f0df;color:#64915c}
+#letsConnect .connect-card-link{display:block;margin-top:auto;padding-top:15px;color:#8d4639;font:9px var(--mono,monospace);letter-spacing:.01em}
+#letsConnect .connect-hanging-card[href]:hover,#letsConnect .connect-hanging-card[href]:focus-visible{z-index:3;transform:translateY(-7px) rotate(0) scale(1.025);border-color:#c99b83;box-shadow:0 18px 30px rgba(42,37,33,.16)}
+#letsConnect .connect-profile-card:hover{transform:translateY(-5px) rotate(0)}
+#letsConnect .connect-card-hint{margin:20px 0 0;color:#958679;text-align:center;font:8px var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+#letsConnect .connect-card-footer{margin-top:26px;padding-top:15px;border-top:1px dashed #d0bca4;color:#785d4d;text-align:center;font:italic 14px Georgia,serif}
+#letsConnect .connect-card-footer span{display:block;margin-top:5px;color:#9a6b55;font:9px var(--mono,monospace);letter-spacing:.04em}
+@keyframes connect-card-drop{from{opacity:0;translate:0 -16px;rotate:-3deg}to{opacity:1;translate:0 0;rotate:0}}
+@media(max-width:1080px){#letsConnect .connect-card-board{grid-template-columns:repeat(3,minmax(0,1fr));width:min(820px,100%);row-gap:35px}#letsConnect .connect-board-wire{display:none}#letsConnect .connect-hanging-card{margin-top:0}#letsConnect .connect-hanger{top:-42px;height:34px}}
+@media(max-width:620px){#letsConnect.connect-section{margin-top:42px!important}#letsConnect .connect-contact-card{padding:24px 14px!important}#letsConnect .connect-card-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;padding-top:44px}#letsConnect .connect-hanging-card{min-height:282px;padding:10px}.connect-profile-photo,#letsConnect .connect-card-icon{height:112px}#letsConnect .connect-hanger{top:-29px;height:22px}#letsConnect .connect-card-meta{font-size:6px;margin-bottom:9px}#letsConnect .connect-hanging-card h3{font-size:16px}#letsConnect .connect-hanging-card p{font-size:10px}}
+@media(max-width:380px){#letsConnect .connect-card-board{grid-template-columns:1fr;width:min(290px,100%)}#letsConnect .connect-hanging-card{min-height:300px}#letsConnect .connect-profile-photo,#letsConnect .connect-card-icon{height:150px}}
+@media(prefers-reduced-motion:reduce){#letsConnect .connect-hanging-card{animation:none!important;transition:none!important}}
+/* A small real-life page of scattered Polaroid keepsakes */
+.beyond-polaroid-content{max-width:1180px!important;min-height:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.beyond-polaroid-page{position:relative;padding:32px clamp(14px,3vw,38px) 42px;background:#fbf7ec;border:1px solid #e5d5bc;box-shadow:0 17px 36px rgba(58,40,29,.16)}
+.beyond-real-life-heading{max-width:750px;margin:0 auto 18px;text-align:center}.beyond-real-life-heading>span{color:#9a5949;font:9px var(--mono,monospace);letter-spacing:.18em}.beyond-real-life-heading h2{margin:12px 0 9px;color:#64362f;font:clamp(35px,6vw,62px)/.98 Georgia,serif;letter-spacing:-.05em}.beyond-real-life-heading h2 em{color:#ad6049;font-weight:400}.beyond-real-life-heading p{margin:0;color:#79675a;font:14px/1.5 Arial,sans-serif}
+.beyond-real-life-gallery{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:45px 26px;width:min(1010px,100%);margin:0 auto;padding:55px 8px 12px}.beyond-real-life-gallery:before{content:"";position:absolute;left:1%;right:1%;top:27px;height:2px;background:#c5beb2;transform:rotate(-.7deg)}
+.beyond-real-life-card{position:relative;min-width:0;margin:0;padding:10px 10px 17px;background:#fff;border:1px solid #e3dfd7;border-radius:3px;box-shadow:0 12px 24px rgba(48,40,33,.13);transform:rotate(var(--photo-tilt,0deg));animation:polaroid-drop .65s cubic-bezier(.2,.8,.2,1) var(--photo-delay,0ms) both;transition:transform .3s ease,box-shadow .3s ease}.beyond-real-life-card:nth-child(3n+2){margin-top:16px}.beyond-real-life-card:nth-child(3n){margin-top:4px}
+.beyond-real-life-card:before{content:"";position:absolute;left:50%;top:-31px;width:2px;height:31px;background:#bcb5a9;transform:translateX(-50%)}
+.beyond-photo-pin{position:absolute;z-index:2;left:50%;top:-38px;width:12px;height:12px;border:2px solid #bcb5a9;border-radius:50%;background:#f8f4ea;transform:translateX(-50%)}
+.beyond-real-life-card img{display:block;width:100%;height:clamp(150px,19vw,220px);object-fit:cover;background:#e8dece}
+.beyond-real-life-card figcaption{display:flex;flex-direction:column;gap:7px;padding:12px 3px 1px;color:#57453d}.beyond-real-life-card figcaption span{color:#aa6550;font:7px var(--mono,monospace);letter-spacing:.12em}.beyond-real-life-card figcaption b{font:italic 15px/1.2 var(--hand,cursive);font-weight:600}
+.beyond-real-life-card:hover{z-index:3;transform:translateY(-7px) rotate(0) scale(1.035);box-shadow:0 20px 34px rgba(48,40,33,.2)}
+.beyond-real-life-signoff{margin:24px 0 0;color:#806653;text-align:center;font:italic 14px Georgia,serif}.beyond-real-life-signoff span{display:block;margin-top:7px;color:#9b5949;font:12px var(--hand,cursive)}
+@keyframes polaroid-drop{from{opacity:0;translate:0 -14px;rotate:-3deg}to{opacity:1;translate:0 0;rotate:0}}
+@media(max-width:720px){.beyond-polaroid-page{padding:27px 10px 32px}.beyond-real-life-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 15px;padding-top:48px}.beyond-real-life-card:nth-child(3n+2),.beyond-real-life-card:nth-child(3n){margin-top:0}.beyond-real-life-card img{height:clamp(125px,29vw,190px)}.beyond-real-life-card figcaption b{font-size:13px}}
+@media(max-width:420px){.beyond-real-life-gallery{gap:32px 10px;padding:46px 4px 8px}.beyond-real-life-card{padding:6px 6px 12px}.beyond-real-life-card img{height:130px}.beyond-real-life-card figcaption{gap:5px;padding-top:8px}.beyond-real-life-card figcaption span{font-size:6px}.beyond-real-life-card figcaption b{font-size:12px}.beyond-real-life-heading h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.beyond-real-life-card{animation:none!important;transition:none!important}}
+/* Interactive real-life camera scrapbook */
+.beyond-polaroid-page .moment-layout{grid-template-columns:minmax(0,1fr) minmax(210px,.48fr)!important;gap:clamp(22px,4vw,48px);align-items:center}
+.beyond-polaroid-page .rolling-camera{width:min(470px,100%)}
+.beyond-polaroid-page .camera-shutter{cursor:pointer;padding:0;appearance:none;transition:transform .18s ease,box-shadow .18s ease}
+.beyond-polaroid-page .camera-shutter:hover{transform:translateY(-2px);box-shadow:0 0 0 4px rgba(241,202,119,.38)}
+.beyond-polaroid-page .camera-shutter:active{transform:translateY(2px)}
+.beyond-polaroid-page .camera-shutter:focus-visible,.beyond-polaroid-page .film-frame:focus-visible{outline:3px solid #a94a38;outline-offset:4px}
+.beyond-polaroid-page .camera-film-track .film-frame[role=button]{cursor:zoom-in}
+.beyond-polaroid-page .camera-film-track .film-frame[role=button]:hover{filter:drop-shadow(0 0 8px rgba(171,83,60,.3))}
+.beyond-polaroid-page .camera-handwritten-note{justify-self:center;position:relative;width:min(100%,285px);padding:27px 23px 24px;background:#f2d483;color:#65443b;border:1px solid #d5ad5e;box-shadow:4px 7px 0 rgba(111,61,43,.17);transform:rotate(2.5deg)}
+.beyond-polaroid-page .camera-handwritten-note:before{content:"";position:absolute;top:-10px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(230,194,119,.68);clip-path:polygon(4% 5%,100% 0,95% 100%,0 92%)}
+.beyond-polaroid-page .camera-handwritten-note>span{color:#9e4c3b;font:10px/1.2 var(--mono,"Courier New",monospace);letter-spacing:.16em}
+.beyond-polaroid-page .camera-handwritten-note p{margin:14px 0;color:#68463c;font:italic clamp(18px,2vw,23px)/1.4 var(--hand,"Segoe Print",cursive)}
+.beyond-polaroid-page .camera-handwritten-note i{display:block;text-align:right;color:#965442;font:italic 15px var(--hand,"Segoe Print",cursive)}
+.memory-photo-dialog{position:fixed;inset:0;margin:auto;width:min(840px,92vw);max-width:92vw;max-height:90vh;padding:clamp(14px,3vw,28px);overflow:visible;background:#fff9ed;border:1px solid #dfc5a4;border-radius:8px;box-shadow:0 24px 90px rgba(27,18,14,.4);color:#54372f}
+.memory-photo-dialog::backdrop{background:rgba(34,24,22,.76);backdrop-filter:blur(5px)}
+.memory-photo-dialog figure{display:grid;justify-items:center;gap:14px;margin:0}
+.memory-photo-dialog figure img{display:block;max-width:100%;max-height:72vh;object-fit:contain;box-shadow:0 8px 22px rgba(60,39,30,.2)}
+.memory-photo-dialog figure figcaption{color:#8e4a3c;text-align:center;font:italic clamp(18px,2.6vw,27px)/1.25 var(--hand,"Segoe Print",cursive)}
+.memory-photo-close{position:absolute;z-index:1;top:-14px;right:-14px;width:40px;height:40px;border:1px solid #dfc5a4;border-radius:50%;background:#fff9ed;color:#8f3e32;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 3px 10px #0002}
+.rolling-camera.is-flashing:after{content:"";position:absolute;z-index:5;inset:-20px;background:rgba(255,250,222,.88);pointer-events:none;animation:camera-flash-pop .48s ease-out forwards}
+@keyframes camera-flash-pop{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+@media(max-width:760px){.beyond-polaroid-page .moment-layout{grid-template-columns:1fr!important}.beyond-polaroid-page .camera-handwritten-note{width:min(90%,330px);margin:8px auto 0}.memory-photo-close{top:6px;right:6px}}
+@media(prefers-reduced-motion:reduce){.rolling-camera.is-flashing:after{animation:none;opacity:0}}
+/* Connect page: portrait surrounded by real contact links */
+.connect-section{display:block!important;min-height:0!important;margin:46px 0 28px!important;padding:clamp(18px,4vw,44px)!important;overflow:hidden;border:1px solid rgba(255,226,178,.28)!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 48%,#7b302b 0,#571d25 52%,#35151b 100%)!important;box-shadow:0 18px 42px rgba(52,21,27,.24)!important;color:#fff4df}
+.connect-contact-card{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0!important;min-height:680px;padding:12px 16px 18px!important;background:none!important;border:0!important;box-shadow:none!important}
+.connect-hanging-intro{position:relative;z-index:2;max-width:640px;margin:0 auto 4px!important;text-align:center!important}
+.connect-hanging-intro>span{color:#f0ce83!important;font:10px var(--mono,"Courier New",monospace)!important;letter-spacing:.2em!important}
+.connect-hanging-intro h2{margin:12px 0!important;color:#fff4df!important;font:clamp(42px,7vw,76px)/.98 Georgia,serif!important;letter-spacing:-.045em}
+.connect-hanging-intro h2 em{color:#f1cd79!important;font-style:italic!important}
+.connect-hanging-intro p{max-width:450px;margin:12px auto 0!important;color:#f6dfc8!important;font:15px/1.6 var(--sans,Arial,sans-serif)!important}
+.connect-orbit-stage{position:relative;isolation:isolate;width:min(520px,88vw);aspect-ratio:1;margin:4px auto 0;display:grid;place-items:center}
+.connect-orbit-ring{position:absolute;inset:12%;border:1px solid rgba(244,213,158,.56);border-radius:50%;box-shadow:0 0 38px rgba(238,193,119,.09),inset 0 0 32px rgba(238,193,119,.05);animation:ring-pulse 5s ease-in-out infinite}
+.connect-orbit-ring-inner{inset:25%;border-style:dashed;border-color:rgba(244,213,158,.25);animation:connect-ring-turn 32s linear infinite}
+@keyframes connect-ring-turn{to{transform:rotate(360deg)}}
+.connect-orbiting{position:absolute;inset:0;animation:social-orbit 32s linear infinite}
+.connect-orbit-stage .social-link{position:absolute;z-index:2;top:50%;left:50%;width:82px;height:82px;margin:-41px;border:1px solid rgba(255,248,235,.75);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:#fff8ec;box-shadow:0 9px 24px rgba(26,11,14,.32);transition:box-shadow .2s ease,scale .2s ease;animation:social-counterorbit 32s linear infinite}
+.connect-orbit-stage .social-link:nth-child(1){transform:translateY(-208px)}
+.connect-orbit-stage .social-link:nth-child(2){transform:translateX(208px)}
+.connect-orbit-stage .social-link:nth-child(3){transform:translateY(208px)}
+.connect-orbit-stage .social-link:nth-child(4){transform:translateX(-208px)}
+.connect-orbit-stage .social-link:hover,.connect-orbit-stage .social-link:focus-visible{z-index:4;scale:1.12;box-shadow:0 0 0 6px rgba(250,220,162,.2),0 12px 28px rgba(26,11,14,.4);outline:none}
+.connect-orbit-stage .social-link svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.connect-orbit-stage .social-link .icon-dot{fill:currentColor;stroke:none}
+.connect-orbit-stage .social-link span{font:9px/1.1 var(--mono,"Courier New",monospace);letter-spacing:.02em}
+.connect-orbit-stage .social-email{background:#b44b3a}.connect-orbit-stage .social-linkedin{background:#176b89}.connect-orbit-stage .social-instagram{background:linear-gradient(145deg,#d49a4f,#b44b55 55%,#70427e)}.connect-orbit-stage .social-whatsapp{background:#398565}
+.connect-center{position:relative;z-index:3;width:clamp(158px,22vw,220px);aspect-ratio:1;margin:0;overflow:hidden;border:8px solid #fff4df;border-radius:50%;background:#e8d2a8;box-shadow:0 0 0 8px rgba(241,205,121,.23),0 18px 42px rgba(24,9,13,.42);animation:center-bob 5s ease-in-out infinite}
+.connect-center img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;}
+.connect-center figcaption{position:absolute;inset:auto 0 0;padding:22px 8px 10px;text-align:center;color:#fff8ec;background:linear-gradient(transparent,rgba(37,17,19,.72));font:italic 17px var(--hand,"Segoe Print",cursive)}
+.connect-center figcaption span{color:#f1cd79}
+.connect-orbit-spark{position:absolute;z-index:1;color:#f1cd79;pointer-events:none}
+.connect-spark-one{top:15%;right:22%;font-size:22px;animation:connect-twinkle 2.6s ease-in-out infinite}
+.connect-spark-two{bottom:16%;left:20%;font-size:30px;animation:connect-twinkle 3.2s ease-in-out infinite reverse}
+@keyframes connect-twinkle{50%{opacity:.35;transform:scale(.75) rotate(18deg)}}
+.connect-card-hint{position:relative;margin:2px auto 12px!important;color:#eed9c4!important;text-align:center;font:10px var(--mono,"Courier New",monospace)!important;letter-spacing:.08em}
+.connect-card-footer{margin:0 auto!important;color:#f5dfc7!important;text-align:center;font:italic 14px Georgia,serif!important}
+.connect-card-footer span{display:block;margin-top:6px;color:#f0ce83!important}
+@media(max-width:600px){.connect-contact-card{min-height:530px;padding:8px 4px!important}.connect-orbit-stage{width:min(370px,94vw)}.connect-orbit-stage .social-link{width:68px;height:68px;margin:-34px}.connect-orbit-stage .social-link svg{width:25px;height:25px}.connect-orbit-stage .social-link:nth-child(1){transform:translateY(-143px)}.connect-orbit-stage .social-link:nth-child(2){transform:translateX(143px)}.connect-orbit-stage .social-link:nth-child(3){transform:translateY(143px)}.connect-orbit-stage .social-link:nth-child(4){transform:translateX(-143px)}.connect-center{width:clamp(138px,42vw,178px)}}
+@media(max-width:380px){.connect-orbit-stage{width:88vw}.connect-orbit-stage .social-link:nth-child(1){transform:translateY(max(-32vw,-116px))}.connect-orbit-stage .social-link:nth-child(2){transform:translateX(min(32vw,116px))}.connect-orbit-stage .social-link:nth-child(3){transform:translateY(min(32vw,116px))}.connect-orbit-stage .social-link:nth-child(4){transform:translateX(max(-32vw,-116px))}}
+@media(prefers-reduced-motion:reduce){.connect-orbit-stage *,.connect-orbit-ring{animation:none!important;transition:none!important}}
+/* Keep Connect as its own opaque full-screen page, above the About layout */
+#letsConnect.connect-section.is-standalone-page{position:fixed!important;inset:0!important;z-index:1001!important;display:block!important;width:100vw!important;height:100vh!important;height:100svh!important;min-height:100svh!important;max-height:none!important;margin:0!important;padding:56px clamp(16px,4vw,48px) 28px!important;overflow-x:hidden!important;overflow-y:auto!important;border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 44%,#7b302b 0,#571d25 54%,#35151b 100%)!important;box-shadow:none!important;color:#fff4df!important}
+#letsConnect.connect-section.is-standalone-page .connect-contact-card{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;width:min(900px,100%)!important;min-height:calc(100svh - 84px)!important;margin:0 auto!important;padding:12px 16px 16px!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#letsConnect.connect-section.is-standalone-page .connect-hanging-intro{position:relative!important;z-index:2!important;width:100%!important;max-width:640px!important;margin:0 auto 4px!important;text-align:center!important}
+#letsConnect.connect-section.is-standalone-page .connect-hanging-intro h2{font:clamp(42px,7vw,76px)/.98 Georgia,serif!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage{flex:none!important}
+#letsConnect.connect-section.is-standalone-page .connect-card-hint{margin:2px auto 12px!important;color:#eed9c4!important;text-align:center!important}
+#letsConnect.connect-section.is-standalone-page .connect-card-footer{margin:0 auto!important;padding:0!important;border:0!important;color:#f5dfc7!important;text-align:center!important}
+#letsConnect.connect-section.is-standalone-page .connect-card-footer span{color:#f0ce83!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page{padding:62px 12px 20px!important}#letsConnect.connect-section.is-standalone-page .connect-contact-card{min-height:calc(100svh - 78px)!important;padding:4px!important}}
+/* Five contact services evenly orbit the portrait */
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(1){transform:translateY(-208px)!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(2){transform:translate(198px,-64px)!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(3){transform:translate(122px,169px)!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(4){transform:translate(-122px,169px)!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(5){transform:translate(-198px,-64px)!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-github{background:#28262b!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-github svg{fill:currentColor!important;stroke:none!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(1){transform:translateY(-143px)!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(2){transform:translate(136px,-44px)!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(3){transform:translate(84px,116px)!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(4){transform:translate(-84px,116px)!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(5){transform:translate(-136px,-44px)!important}}
+@media(max-width:380px){#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(1){transform:translateY(max(-32vw,-116px))!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(2){transform:translate(min(30vw,108px),max(-10vw,-36px))!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(3){transform:translate(min(19vw,68px),min(26vw,94px))!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(4){transform:translate(max(-19vw,-68px),min(26vw,94px))!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:nth-child(5){transform:translate(max(-30vw,-108px),max(-10vw,-36px))!important}}
+/* Larger, theme-matched Connect copy */
+#letsConnect.connect-section.is-standalone-page .connect-hanging-intro>span{color:#f4d78f!important;font-size:12px!important;letter-spacing:.22em!important}
+#letsConnect.connect-section.is-standalone-page .connect-hanging-intro h2{font-size:clamp(50px,8vw,88px)!important;line-height:.98!important}
+#letsConnect.connect-section.is-standalone-page .connect-hanging-intro p{max-width:580px!important;margin-top:16px!important;color:#fff0da!important;font-size:clamp(17px,2vw,20px)!important;line-height:1.55!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link span{font-size:10px!important}
+#letsConnect.connect-section.is-standalone-page .connect-card-hint{font-size:12px!important;color:#f4dfc7!important;letter-spacing:.1em!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-hanging-intro>span{font-size:10px!important}#letsConnect.connect-section.is-standalone-page .connect-hanging-intro h2{font-size:clamp(42px,11vw,62px)!important}#letsConnect.connect-section.is-standalone-page .connect-hanging-intro p{font-size:16px!important}}
+/* Make the Connect orbit more expressive and easy to use */
+#letsConnect.connect-section.is-standalone-page{background-image:radial-gradient(ellipse at 50% 60%,rgba(241,198,123,.16),transparent 34%),radial-gradient(rgba(255,238,211,.075) .7px,transparent .9px),linear-gradient(135deg,#68252d 0%,#571d25 54%,#35151b 100%)!important;background-size:100% 100%,18px 18px,100% 100%!important}
+#letsConnect.connect-section.is-standalone-page .connect-email-cta{position:relative;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:18px;margin:16px auto -12px;padding:13px 21px;border:1px solid #f6d98d;border-radius:999px;background:#f1cd79;color:#55262a;box-shadow:0 6px 0 #a94738,0 12px 22px rgba(27,11,14,.2);font:700 14px var(--sans,Arial,sans-serif);text-decoration:none;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+#letsConnect.connect-section.is-standalone-page .connect-email-cta span{font-size:18px;transition:transform .22s ease}
+#letsConnect.connect-section.is-standalone-page .connect-email-cta:hover,#letsConnect.connect-section.is-standalone-page .connect-email-cta:focus-visible{transform:translateY(-3px);background:#ffe39b;box-shadow:0 9px 0 #a94738,0 16px 28px rgba(27,11,14,.26);outline:none}
+#letsConnect.connect-section.is-standalone-page .connect-email-cta:hover span{transform:translate(3px,-2px)}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage:hover .connect-orbiting,#letsConnect.connect-section.is-standalone-page .connect-orbit-stage:focus-within .connect-orbiting{animation-play-state:paused!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:hover,#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:focus-visible{scale:1.18;filter:brightness(1.12);box-shadow:0 0 0 7px rgba(255,230,175,.19),0 0 25px currentColor,0 14px 30px rgba(20,8,10,.4);border-color:#fff2d7}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:focus-visible{outline:3px solid #ffe5a4;outline-offset:6px}
+#letsConnect.connect-section.is-standalone-page .connect-center{width:clamp(205px,25vw,252px)!important;box-shadow:0 0 0 9px rgba(241,205,121,.24),0 22px 48px rgba(24,9,13,.48)!important}
+#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center top!important;transform:scale(1.5);transform-origin:center center}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link span{font-size:11px!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-email-cta{margin:13px auto -8px;padding:11px 18px;font-size:13px}#letsConnect.connect-section.is-standalone-page .connect-center{width:clamp(154px,45vw,190px)!important}}
+#letsConnect.connect-section.is-standalone-page .social-email{--social-glow:#e8735a}
+#letsConnect.connect-section.is-standalone-page .social-linkedin{--social-glow:#55b8e7}
+#letsConnect.connect-section.is-standalone-page .social-instagram{--social-glow:#f08aa2}
+#letsConnect.connect-section.is-standalone-page .social-whatsapp{--social-glow:#55d8a0}
+#letsConnect.connect-section.is-standalone-page .social-github{--social-glow:#dfd0ff}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:hover,#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:focus-visible{box-shadow:0 0 0 7px color-mix(in srgb,var(--social-glow) 22%,transparent),0 0 26px var(--social-glow),0 14px 30px rgba(20,8,10,.4)!important}
+/* Rebalanced Connect details */
+#letsConnect.connect-section.is-standalone-page .connect-hanging-intro{margin-bottom:8px!important}
+#letsConnect.connect-section.is-standalone-page .connect-hanging-intro p{max-width:600px!important;margin-top:14px!important;font-size:clamp(17px,1.65vw,20px)!important;line-height:1.55!important}
+#letsConnect.connect-section.is-standalone-page .connect-email-cta{margin:12px auto -7px;padding:13px 23px;gap:22px;font-size:15px;letter-spacing:.01em;box-shadow:0 5px 0 #a94738,0 10px 22px rgba(27,11,14,.2)}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage{margin-top:0}
+#letsConnect.connect-section.is-standalone-page .connect-center{width:clamp(210px,25vw,252px)!important;border-width:9px!important;box-shadow:0 0 0 4px rgba(255,235,188,.18),0 0 0 10px rgba(241,205,121,.24),0 22px 48px rgba(24,9,13,.48)!important}
+#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center top!important;transform:scale(1.72);transform-origin:center center}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link svg{width:32px;height:32px}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link span{font-size:12px!important;letter-spacing:.015em}
+#letsConnect.connect-section.is-standalone-page .connect-card-hint{margin-top:0!important;font-size:12px!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:hover,#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link:focus-visible{scale:1.15;box-shadow:0 0 0 5px rgba(255,230,175,.22),0 0 22px var(--social-glow),0 12px 26px rgba(20,8,10,.38)!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-email-cta{margin:10px auto -5px;padding:11px 19px;font-size:14px}#letsConnect.connect-section.is-standalone-page .connect-center{width:clamp(158px,45vw,190px)!important}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link svg{width:27px;height:27px}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link span{font-size:10px!important}}
+/* Refine the portrait crop and orbit spacing */
+#letsConnect.connect-section.is-standalone-page .connect-center{width:clamp(222px,27vw,270px)!important;border-width:10px!important;box-shadow:0 0 0 5px rgba(255,235,188,.2),0 0 0 12px rgba(241,205,121,.25),0 22px 50px rgba(24,9,13,.5)!important}
+#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center top!important;transform:scale(2.2);transform-origin:center center}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-ring{inset:13%!important;border-width:1.5px!important;border-color:rgba(248,218,158,.64)!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-ring-inner{inset:25%!important;border-width:1px!important;border-color:rgba(248,218,158,.32)!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link{border-width:1.5px!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-center{width:clamp(160px,46vw,194px)!important}#letsConnect.connect-section.is-standalone-page .connect-center img{transform:scale(2.1)}}
+@media(max-width:380px){#letsConnect.connect-section.is-standalone-page .connect-center{width:clamp(140px,42vw,160px)!important}#letsConnect.connect-section.is-standalone-page .connect-center img{transform:scale(2.05)}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link{width:62px;height:62px;margin:-31px}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link svg{width:24px;height:24px}#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link span{font-size:9px!important}}
+#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:60% top!important;transform:scale(1.15)!important;transform-origin:center center!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:60% top!important;transform:scale(1.15)!important}}
+@media(max-width:380px){#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:60% top!important;transform:scale(1.12)!important}}
+/* Keep logos upright while the links orbit, and pause both motions together */
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .connect-orbiting{animation-name:social-orbit!important;animation-duration:36s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage .social-link{animation-name:social-counterorbit!important;animation-duration:36s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;rotate:0deg}
+#letsConnect.connect-section.is-standalone-page .connect-orbit-stage:hover .connect-orbiting,#letsConnect.connect-section.is-standalone-page .connect-orbit-stage:hover .social-link,#letsConnect.connect-section.is-standalone-page .connect-orbit-stage:focus-within .connect-orbiting,#letsConnect.connect-section.is-standalone-page .connect-orbit-stage:focus-within .social-link{animation-play-state:paused!important}
+#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center bottom!important;transform:scale(1.65)!important;transform-origin:center center!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center bottom!important;transform:scale(1.58)!important}}
+@media(max-width:380px){#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center bottom!important;transform:scale(1.5)!important}}
+/* Give the Connect portrait more room above the hair */
+#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center 58%!important;transform:scale(1.58)!important;transform-origin:center center!important}
+@media(max-width:600px){#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center 58%!important;transform:scale(1.48)!important}}
+@media(max-width:380px){#letsConnect.connect-section.is-standalone-page .connect-center img{object-position:center 58%!important;transform:scale(1.4)!important}}
+</style>
 </head>
 <body>
 <div class="window">
@@ -1060,49 +1409,59 @@ body.honour-open{overflow:hidden!important}
 <article class="milestone-card" style="--delay:560ms"><span class="milestone-pin" aria-hidden="true"></span><div class="milestone-art milestone-art-ai"><span aria-hidden="true">⚖️</span><small>Responsible AI ♡</small></div><div class="milestone-copy"><span class="milestone-category">LEARNING EXPERIENCE</span><h3>Exploring Responsible AI</h3><p>Explored responsible AI at a TinkerSpace Kochi workshop.</p></div></article>
 <article class="milestone-card" style="--delay:630ms"><span class="milestone-pin" aria-hidden="true"></span><div class="milestone-art milestone-art-future"><span aria-hidden="true">🤖</span><small>AI Journey ♡</small></div><div class="milestone-copy"><span class="milestone-category">A NEW BEGINNING</span><h3>Choosing AI Engineering</h3><p>Working toward a future in AI Engineering.</p></div></article>
 </div><footer class="milestones-ending"><p>And the story continues...</p><blockquote>These are not just achievements collected along the way. They are little reminders of how far I’ve come, the people I’ve met, the lessons I’ve learned and the dreams I’m still chasing.</blockquote><span>— Sandra ♡</span></footer></section>
-<section id="beyondScreen" aria-labelledby="beyondSectionTitle"><header class="beyond-visible-intro"><span>A LITTLE MORE ABOUT ME</span><h2 id="beyondSectionTitle">Beyond the Screen</h2><p>My life, ideas and memories beyond code.</p></header>
+<section id="beyondScreen" aria-labelledby="beyondSectionTitle"><header class="beyond-visible-intro"><span>A LITTLE MORE ABOUT ME</span><h2 id="beyondSectionTitle">Beyond the Screen</h2><p>My favorite off-screen things: good food, good people, and the moments worth keeping.</p></header>
 <div class="beyond-envelope-room"><div class="beyond-envelope-shell">
 <button class="beyond-envelope" id="openBeyondEnvelope" type="button" aria-expanded="false" aria-controls="beyondContent" aria-label="Open the Beyond the Screen envelope">
 <span class="beyond-envelope-pocket" aria-hidden="true"></span><span class="beyond-envelope-flap" aria-hidden="true"></span><span class="beyond-envelope-front" aria-hidden="true"><strong>Beyond the Screen</strong><span>Open my scrapbook</span></span><span class="beyond-envelope-play" aria-hidden="true">▶</span>
 </button>
 </div></div>
-<div class="beyond-content" id="beyondContent" hidden aria-label="Collecting Beautiful Moments scrapbook page">
-<div class="moment-scrapbook">
-<header class="moment-heading"><span class="moment-kicker">LITTLE THINGS I WANT TO KEEP</span><h2>Collecting <em>Beautiful Moments</em></h2><p>Lovely people, favorite flavors, and the moments that feel like home.</p></header>
-<div class="moment-layout">
-<div class="rolling-camera" aria-label="A camera with a rolling strip of scrapbook photos">
-<div class="retro-camera" aria-hidden="true"><span class="camera-top camera-top-left"></span><span class="camera-top camera-top-right"></span><span class="camera-viewfinder"></span><div class="camera-body"><span class="camera-flash"></span><span class="camera-lens"><i><b></b></i></span><span class="camera-shutter"></span><span class="camera-grip"></span></div></div>
+<div class="beyond-content beyond-polaroid-content" id="beyondContent" hidden aria-label="A few pages from real life">
+<div class="beyond-polaroid-page"><header class="beyond-real-life-heading"><span>OFF THE CLOCK · IN REAL LIFE</span><h2>A few pages from <em>real life.</em></h2><p>Good food, good people, and little moments I want to keep.</p></header>
+<div class="moment-layout"><div class="rolling-camera" aria-label="A vintage camera with a continuously rolling strip of real-life photos">
+<div class="retro-camera" role="group" aria-label="Memory camera"><span class="camera-top camera-top-left" aria-hidden="true"></span><span class="camera-top camera-top-right" aria-hidden="true"></span><span class="camera-viewfinder" aria-hidden="true"></span><div class="camera-body"><span class="camera-flash" aria-hidden="true"></span><span class="camera-lens" aria-hidden="true"><i><b></b></i></span><button class="camera-shutter" id="cameraShutter" type="button" aria-label="Advance to the next photo"></button><span class="camera-grip" aria-hidden="true"></span></div></div>
 <div class="camera-roll-window"><div class="camera-film"><div class="camera-film-track">
-<figure class="film-frame"><img src="assets/beyond-3-06-17.jpg" alt="Two smiling children"><figcaption>Tiny moments, endless smiles ♡</figcaption></figure>
-<figure class="film-frame"><img src="assets/beyond-3-06-39.jpg" alt="Food served on a banana leaf"><figcaption>Happiness served on a plate ♡</figcaption></figure>
-<figure class="film-frame"><img src="assets/beyond-3-07-36.jpg" alt="A box of brownies"><figcaption>A little sweetness in between ♡</figcaption></figure>
-<figure class="film-frame"><img src="assets/beyond-3-15-55.jpg" alt="A black-and-white family photograph"><figcaption>My roots, my home ♡</figcaption></figure>
-<figure class="film-frame"><img src="assets/beyond-3-17-04.jpg" alt="Sandra with college friends"><figcaption>The people who make it better ♡</figcaption></figure>
-<figure class="film-frame"><img src="assets/beyond-3-17-39.jpg" alt="A smiling selfie with food"><figcaption>Unplanned moments, favourite memories ♡</figcaption></figure>
+<figure class="film-frame" role="button" tabindex="0" aria-label="Open photo: Tiny moments, endless smiles"><img src="assets/beyond-3-06-17.jpg" alt="Two smiling children"><figcaption>Tiny moments, endless smiles ♡</figcaption></figure>
+<figure class="film-frame" role="button" tabindex="0" aria-label="Open photo: Happiness served on a plate"><img src="assets/beyond-3-06-39.jpg" alt="Food served on a banana leaf"><figcaption>Happiness served on a plate ♡</figcaption></figure>
+<figure class="film-frame" role="button" tabindex="0" aria-label="Open photo: A little sweetness in between"><img src="assets/beyond-3-07-36.jpg" alt="A box of brownies"><figcaption>A little sweetness in between ♡</figcaption></figure>
+<figure class="film-frame" role="button" tabindex="0" aria-label="Open photo: My roots, my home"><img src="assets/beyond-3-15-55.jpg" alt="A black-and-white family photograph"><figcaption>My roots, my home ♡</figcaption></figure>
+<figure class="film-frame" role="button" tabindex="0" aria-label="Open photo: The people who make it better"><img src="assets/beyond-3-17-04.jpg" alt="Sandra with college friends"><figcaption>The people who make it better ♡</figcaption></figure>
+<figure class="film-frame" role="button" tabindex="0" aria-label="Open photo: A good day with good people"><img src="assets/journey-IMG-20260506-WA0078.jpg" alt="Sandra with a group of friends and mentors"><figcaption>A good day with good people ♡</figcaption></figure>
 <figure class="film-frame" aria-hidden="true"><img src="assets/beyond-3-06-17.jpg" alt=""><figcaption>Tiny moments, endless smiles ♡</figcaption></figure>
 <figure class="film-frame" aria-hidden="true"><img src="assets/beyond-3-06-39.jpg" alt=""><figcaption>Happiness served on a plate ♡</figcaption></figure>
 <figure class="film-frame" aria-hidden="true"><img src="assets/beyond-3-07-36.jpg" alt=""><figcaption>A little sweetness in between ♡</figcaption></figure>
 <figure class="film-frame" aria-hidden="true"><img src="assets/beyond-3-15-55.jpg" alt=""><figcaption>My roots, my home ♡</figcaption></figure>
 <figure class="film-frame" aria-hidden="true"><img src="assets/beyond-3-17-04.jpg" alt=""><figcaption>The people who make it better ♡</figcaption></figure>
-<figure class="film-frame" aria-hidden="true"><img src="assets/beyond-3-17-39.jpg" alt=""><figcaption>Unplanned moments, favourite memories ♡</figcaption></figure>
-</div></div></div>
-
-</div><span class="moment-sparkle sparkle-a" aria-hidden="true">✧</span><span class="moment-sparkle sparkle-b" aria-hidden="true">♡</span>
+<figure class="film-frame" aria-hidden="true"><img src="assets/journey-IMG-20260506-WA0078.jpg" alt=""><figcaption>A good day with good people ♡</figcaption></figure>
+</div></div></div></div>
+<aside class="camera-handwritten-note"><span>NOTE TO SELF</span><p>Save room for dessert. Make time for your people. Keep the little moments.</p><i>— Sandra ♡</i></aside></div>
+<dialog class="memory-photo-dialog" id="memoryPhotoDialog" aria-label="Photo memory"><button class="memory-photo-close" id="memoryPhotoClose" type="button" aria-label="Close photo">×</button><figure><img id="memoryPhotoLarge" alt=""><figcaption id="memoryPhotoCaption"></figcaption></figure></dialog>
+<p class="beyond-real-life-signoff">A little album of the things that make life feel like mine. <span>— Sandra ♡</span></p></div>
+</div></section><section class="connect-section" id="letsConnect" aria-labelledby="connectTitle">
+<div class="connect-contact-card">
+<header class="connect-hanging-intro"><span>GOOD THINGS BEGIN WITH HELLO</span><h2 id="connectTitle">Let&rsquo;s <em>connect.</em></h2><p>Have a big idea, a question, or something you&rsquo;re excited to build? I&rsquo;d love to hear from you.</p></header>
+<a class="connect-email-cta" href="mailto:sandra.mariam.lukose@gmail.com">Send me a note <span aria-hidden="true">↗</span></a>
+<div class="connect-orbit-stage" aria-label="Sandra's photo surrounded by links to her contact profiles">
+<span class="connect-orbit-ring" aria-hidden="true"></span><span class="connect-orbit-ring connect-orbit-ring-inner" aria-hidden="true"></span>
+<div class="connect-orbiting">
+<a class="social-link social-email" href="mailto:sandra.mariam.lukose@gmail.com" aria-label="Email Sandra"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="4"/><path d="m5 10 11 8 11-8"/></svg><span>Email</span></a>
+<a class="social-link social-linkedin" href="https://www.linkedin.com/in/sandra-lukose" target="_blank" rel="noopener noreferrer" aria-label="Sandra on LinkedIn"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 12v12M8 8v.1M14 24v-7a5 5 0 0 1 10 0v7M14 12v12"/></svg><span>LinkedIn</span></a>
+<a class="social-link social-instagram" href="https://www.instagram.com/_sandra.lukose_/" target="_blank" rel="noopener noreferrer" aria-label="Sandra on Instagram"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="7"/><circle cx="16" cy="16" r="5"/><circle class="icon-dot" cx="23" cy="9" r="1"/></svg><span>Instagram</span></a>
+<a class="social-link social-whatsapp" href="https://wa.me/917034461849" target="_blank" rel="noopener noreferrer" aria-label="Message Sandra on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 15.5a10 10 0 0 1-14.8 8.8L6 26l1.7-5A10 10 0 1 1 26 15.5Z"/><path d="M12 11c.5-.7 1.1-.5 1.5.2l1.1 2c.2.4.1.8-.3 1.2l-.8.8a9 9 0 0 0 3.5 3.5l.8-.8c.4-.4.8-.5 1.2-.3l2 1.1c.7.4.9 1 .2 1.5-1 .9-2.4 1.2-3.8.7-3.3-1.1-6-3.8-7.1-7.1-.5-1.4-.2-2.8.7-3.8Z"/></svg><span>WhatsApp</span></a>
+<a class="social-link social-github" href="https://github.com/SandraLukose/" target="_blank" rel="noopener noreferrer" aria-label="Sandra on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9C5.5.9.2 6.2.2 12.7c0 5.2 3.4 9.6 8.1 11.1.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0C17.1 5.3 18 5.6 18 5.6c.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.6-2.8 5.7-5.5 6 .4.4.8 1 .8 2v3c0 .4.2.7.8.6 4.7-1.5 8.1-5.9 8.1-11.1C23.5 6.2 18.2.9 12 .9Z"/></svg><span>GitHub</span></a>
 </div>
+<figure class="connect-center"><img src="assets/connect-portrait.jpg" alt="Sandra taking a selfie in a car"></figure>
+<span class="connect-orbit-spark connect-spark-one" aria-hidden="true">✦</span><span class="connect-orbit-spark connect-spark-two" aria-hidden="true">✧</span>
 </div>
-</section><section class="connect-section" id="letsConnect" aria-labelledby="connectTitle"><div class="connect-postcard"><div class="connect-postcard-frame"></div><div class="connect-border-draw" aria-hidden="true"></div><div class="connect-copy"><h2 id="connectTitle"><span class="connect-lets">Let&rsquo;s</span><span class="connect-letters" aria-label="Connect"><i>C</i><i>O</i><i>N</i><i>N</i><i>E</i><i>C</i><i>T</i></span><i class="connect-swoosh"></i></h2><p>Ideas, collaborations, opportunities or just a little hello &mdash;<br>I&rsquo;d love to hear from you!</p></div><nav class="connect-socials" aria-label="Find me online">
-<a class="connect-social" href="https://www.instagram.com/_sandra.lukose_/" target="_blank" rel="noopener noreferrer"><span class="connect-stamp"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="8"/><circle class="fill" cx="34" cy="14" r="2.5"/></svg></span><span class="connect-pill">Instagram ↗</span><small class="connect-card-note">A glimpse of my world</small></a>
-<a class="connect-social" href="https://www.linkedin.com/in/sandra-lukose" target="_blank" rel="noopener noreferrer"><span class="connect-stamp"><svg viewBox="0 0 48 48"><path class="fill" d="M11 18h7v21h-7zM14.5 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM22 18h7v3c1.4-2.4 3.6-3.7 6.5-3.7 6 0 7.5 3.8 7.5 9.3V39h-7v-11c0-2.6-.1-5.8-3.7-5.8s-4.3 2.8-4.3 5.6V39h-7z"/></svg></span><span class="connect-pill">LinkedIn ↗</span><small class="connect-card-note">Let&rsquo;s network</small></a>
-<a class="connect-social" href="https://github.com/" target="_blank" rel="noopener noreferrer"><span class="connect-stamp"><svg viewBox="0 0 48 48"><path class="fill" d="M24 5a19 19 0 0 0-6 37c1 .2 1.3-.4 1.3-.9v-3.4c-5.4 1.2-6.5-2.3-6.5-2.3-.9-2.2-2.2-2.8-2.2-2.8-1.8-1.2.1-1.2.1-1.2 2 .1 3 2 3 2 1.8 3 4.7 2.1 5.8 1.6.2-1.2.7-2.1 1.3-2.6-4.3-.5-8.8-2.2-8.8-9.6 0-2.1.7-3.8 2-5.1-.2-.5-.9-2.5.2-5.1 0 0 1.6-.5 5.2 2a18 18 0 0 1 9.5 0c3.6-2.5 5.2-2 5.2-2 1.1 2.6.4 4.6.2 5.1 1.3 1.3 2 3 2 5.1 0 7.4-4.5 9.1-8.8 9.6.7.6 1.4 1.8 1.4 3.6v5.1c0 .5.4 1.1 1.4.9A19 19 0 0 0 24 5Z"/></svg></span><span class="connect-pill">GitHub ↗</span><small class="connect-card-note">Explore my creations</small></a>
-<a class="connect-social" href="https://wa.me/917034461849" target="_blank" rel="noopener noreferrer"><span class="connect-stamp"><svg viewBox="0 0 48 48"><path d="M8 40 10.5 32A17 17 0 1 1 17 38.5L8 40Z"/><path d="M18 16c-3-4-7 1-4 6 3 7 9 11 15 11 5 0 6-5 2-6l-5-2-3 3c-3-1-5-3-6-6l2-3z"/></svg></span><span class="connect-pill">WhatsApp ↗</span><small class="connect-card-note">Say hello!</small></a></nav>
-
-<figure class="connect-portrait"><span class="portrait-tape" aria-hidden="true"></span><img src="assets/IMG_5179.JPG" alt="Sandra standing in a flowering garden"><figcaption>Finding my own little sunshine ♡</figcaption></figure><div class="connect-mail"><span class="mail-tape"></span><span class="mail-paperclip" aria-hidden="true"></span><span class="mail-caption">Prefer email?</span><a href="mailto:sandra.mariam.lukose@gmail.com"><span class="mail-envelope-icon" aria-hidden="true">✉</span>&nbsp; I&rsquo;d love to hear from you!<br><span class="mail-address">sandra.mariam.lukose@gmail.com</span></a></div><span class="connect-star">✦</span><span class="connect-plane" aria-hidden="true">➤</span><span class="connect-botanical" aria-hidden="true">❧</span><div class="connect-footer">Good things happen when we connect. ♡<em>— Sandra ♡</em></div></div></section>
+<p class="connect-card-hint">Choose an orbiting icon to find me online</p>
+</div>
+</section>
 </section>
 </div>
 </div>
 <section class="honour-view" id="honourView" aria-label="Wall of Honour" aria-hidden="true" inert>
-<button class="honour-close" id="closeHonourWall" type="button" aria-label="Close Wall of Honour">×</button>
+
 <div class="honour-gallery-screen" id="honourGalleryScreen">
+<nav class="honour-navigation" aria-label="Wall of Honour navigation"><button class="honour-nav-button" id="honourWallAbout" type="button">← About Me</button><button class="page-explore-button" id="honourWallExplorePage" type="button">Explore page ↗</button></nav>
 <h2 class="honour-heading"><span>Wall of</span><span>Honour</span></h2>
 <div class="honour-stage" id="honourStage" aria-label="Photo carousel">
 <button class="honour-card" type="button" aria-label="College presentation"><img class="honour-photo" src="assets/honour-01.jpg" alt="Sandra presenting in a college classroom"></button>
@@ -1116,7 +1475,7 @@ body.honour-open{overflow:hidden!important}
 
 </div>
 <section class="things-screen" id="thingsScreen" aria-label="Things I have built" aria-hidden="true" inert>
-<header class="things-topbar"><button class="things-back" id="backToHonour" type="button"><span aria-hidden="true">←</span> Back to Important Milestones</button><span class="things-index">PROJECTS · 02</span></header>
+<header class="things-topbar"><button class="things-back" id="backToHonour" type="button"><span aria-hidden="true">←</span> About Me</button><span class="things-index">PROJECTS · 03</span><button class="page-explore-button" id="honourExplorePage" type="button">Explore page ↗</button></header>
 <div class="things-intro"><span class="things-kicker">A LITTLE WORKSHOP OF IDEAS</span><h2>Things I have <em>built</em></h2><p>Small ideas, thoughtful experiments, and technology made to solve real problems.</p></div>
 <div class="things-project-list">
 <article class="things-project-card">
@@ -1129,7 +1488,11 @@ body.honour-open{overflow:hidden!important}
 <div class="things-preview notezy-preview" aria-label="Illustrative Notezy interface preview"><span class="preview-caption">CONCEPT PREVIEW</span><div class="notezy-window"><div class="notezy-sidebar"><b>N</b><span>▦</span><span>☆</span><span>⚙</span></div><div class="notezy-content"><div class="notezy-toolbar"><strong>My Notes</strong><span>＋</span></div><div class="notezy-note notezy-note-featured"><small>PERSONAL</small><b>Ideas for today</b><span>Keep your thoughts in one calm, organized space.</span></div><div class="notezy-note-row"><div class="notezy-note"><small>STUDY</small><b>Things to remember</b><span>Quick notes and reminders…</span></div><div class="notezy-note"><small>PROJECTS</small><b>Next steps</b><span>Plan, edit and save…</span></div></div></div></div></div>
 <div class="things-project-body"><section><h4>About the Project</h4><p>Notezy is a web-based note-taking application developed to provide a simple and organized space for managing personal notes and important information.</p></section><section><h4>The Idea</h4><p>I wanted to create a simple application where users could easily write, organize and manage their notes through a clean and user-friendly interface.</p></section><section><h4>Key Features</h4><ul><li>Create and save personal notes.</li><li>Edit existing notes.</li><li>Delete unwanted notes.</li><li>Store notes using a MySQL database.</li><li>Simple and easy-to-use interface.</li></ul></section><section><h4>Technology Stack</h4><div class="things-tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div></section><section><h4>What I Learned</h4><p>Developing Notezy strengthened my understanding of frontend development, PHP, database connectivity and how web applications communicate with databases.</p></section><blockquote>Sometimes, the simplest ideas make the most useful applications.</blockquote></div>
 </article>
-</div><footer class="things-footer">Made with curiosity and a little code <span aria-hidden="true">✦</span></footer>
+<article class="things-project-card portfolio-project-card">
+<div class="things-project-heading"><span class="things-project-label">PROJECT 03 · PORTFOLIO DESIGN</span><span class="things-project-no">03</span><h3>Digital Portfolio</h3><p class="things-tagline">A little world built to introduce me.</p></div>
+<div class="things-preview portfolio-preview" aria-label="Miniature preview of Sandra's digital portfolio"><span class="preview-caption">MY DIGITAL SPACE</span><div class="portfolio-browser"><span>● ● ●</span><b>sandra-mariam / portfolio</b></div><div class="portfolio-hero-preview"><small>A LITTLE INTRODUCTION ✦</small><strong>Get to<br><em>know me.</em></strong><span class="portfolio-photo-stamp">✿</span></div><div class="portfolio-preview-pages"><span>ABOUT</span><span>SKILLS</span><span>EDUCATION</span><span>PROJECTS</span></div></div>
+<div class="things-project-body"><section><h4>About the Project</h4><p>This digital portfolio brings my introduction, skills, education, projects, and milestones together in one interactive space.</p></section><section><h4>What I Built</h4><ul><li>A scrapbook-inspired visual identity.</li><li>Interactive page navigation and animated transitions.</li><li>Responsive project, education, and certificate sections.</li></ul></section><section><h4>Technology Stack</h4><div class="things-tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></section><blockquote>A portfolio that is also a project: designed and built to make my work feel like me.</blockquote></div>
+</article></div><footer class="things-footer">Made with curiosity and a little code <span aria-hidden="true">✦</span></footer>
 </section></section>
 <script>
 const pages=document.getElementById('scrapbook');
@@ -1137,7 +1500,7 @@ const openAbout=document.getElementById('openAbout');
 const backToPhotos=document.getElementById('backToPhotos');
 function showAbout(){pages.classList.add('show-about');const aboutPage=document.getElementById('aboutPage');aboutPage.inert=false;aboutPage.setAttribute('aria-hidden','false');backToPhotos.focus({preventScroll:true})}
 function showPhotos(){pages.classList.remove('show-about');const aboutPage=document.getElementById('aboutPage');aboutPage.inert=true;aboutPage.setAttribute('aria-hidden','true');openAbout.focus({preventScroll:true})}
-openAbout.addEventListener('click',showAbout);backToPhotos.addEventListener('click',showPhotos);
+openAbout.addEventListener('click',event=>{event.preventDefault();showAbout()},true);backToPhotos.addEventListener('click',showPhotos);
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&pages.classList.contains('show-about')&&!document.getElementById('honourView').classList.contains('is-open'))showPhotos()});
 document.getElementById('aboutPage').setAttribute('aria-hidden','true');document.getElementById('aboutPage').inert=true;
 const skillsPlayground=document.getElementById('skillsPlayground');
@@ -1171,14 +1534,14 @@ educationCards.forEach(card=>{card.addEventListener('mouseenter',()=>showEducati
 const honourOpenButton=document.getElementById('openHonourWall');
 const honourCloseButton=document.getElementById('closeHonourWall');
 const honourCards=[...document.querySelectorAll('.honour-card')];
-const honourCount=document.getElementById('honourCount');
+const honourCount=document.getElementById('honourCount');const honourStage=document.getElementById('honourStage');
 let activeHonourIndex=0;let honourTimer=null;let honourPlaying=false;
-function positionHonourCards(){const rx=Math.min(window.innerWidth*.37,520),ry=Math.min(window.innerHeight*.23,178);honourCards.forEach((card,index)=>{const angle=((index-activeHonourIndex)/honourCards.length)*Math.PI*2+Math.PI/2;const x=Math.cos(angle)*rx;const y=Math.sin(angle)*ry;const depth=Math.sin(angle)*120;const scale=.78+((Math.sin(angle)+1)/2)*.22;card.style.zIndex=String(Math.round((Math.sin(angle)+1)*10));card.style.opacity='1';card.style.pointerEvents='auto';card.setAttribute('aria-hidden','false');card.tabIndex=0;card.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${depth}px) rotateY(${-Math.cos(angle)*24}deg) scale(${scale})`;card.style.filter=`brightness(${.76+((Math.sin(angle)+1)/2)*.24})`});honourCount.textContent=`${String(activeHonourIndex+1).padStart(2,'0')} / ${String(honourCards.length).padStart(2,'0')}`}
+function positionHonourCards(){const stageWidth=honourStage?.clientWidth||window.innerWidth,stageHeight=honourStage?.clientHeight||window.innerHeight,cardHeight=honourCards[0]?.offsetHeight||250;const rx=Math.min(stageWidth*.42,520),ry=Math.max(0,Math.min(stageHeight*.2,(stageHeight-cardHeight)/2-10));honourCards.forEach((card,index)=>{const angle=((index-activeHonourIndex)/honourCards.length)*Math.PI*2+Math.PI/2;const x=Math.cos(angle)*rx;const y=Math.sin(angle)*ry;const depth=Math.sin(angle)*120;const scale=.78+((Math.sin(angle)+1)/2)*.22;card.style.zIndex=String(Math.max(1,Math.round((Math.sin(angle)+1)*10)));card.style.opacity='1';card.style.pointerEvents='auto';card.setAttribute('aria-hidden','false');card.tabIndex=0;card.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${depth}px) rotateY(${-Math.cos(angle)*24}deg) scale(${scale})`;card.style.filter=`brightness(${.76+((Math.sin(angle)+1)/2)*.24})`});honourCount.textContent=`${String(activeHonourIndex+1).padStart(2,'0')} / ${String(honourCards.length).padStart(2,'0')}`}
 const honourGalleryScreen=document.getElementById('honourGalleryScreen');const thingsScreen=document.getElementById('thingsScreen');const thingsTriggerButton=document.getElementById('openThingsFromMilestones');const backToHonour=document.getElementById('backToHonour');let honourReturnFocus=honourOpenButton;
-function openHonourWall(){honourReturnFocus=honourOpenButton;honourView.inert=false;honourView.setAttribute('aria-hidden','false');honourView.classList.remove('show-projects','projects-direct');honourGalleryScreen.inert=false;honourGalleryScreen.setAttribute('aria-hidden','false');thingsScreen.inert=true;thingsScreen.setAttribute('aria-hidden','true');honourView.classList.add('is-open');document.body.classList.add('honour-open');positionHonourCards();honourCloseButton.focus()}
+function openHonourWall(){honourReturnFocus=honourOpenButton;honourView.inert=false;honourView.setAttribute('aria-hidden','false');honourView.classList.remove('show-projects','projects-direct');honourGalleryScreen.inert=false;honourGalleryScreen.setAttribute('aria-hidden','false');thingsScreen.inert=true;thingsScreen.setAttribute('aria-hidden','true');honourView.classList.add('is-open');document.body.classList.add('honour-open');positionHonourCards();honourCards[activeHonourIndex]?.focus()}
 function openThingsFromMilestones(){honourReturnFocus=thingsTriggerButton;honourView.inert=false;honourView.setAttribute('aria-hidden','false');honourGalleryScreen.inert=true;honourGalleryScreen.setAttribute('aria-hidden','true');thingsScreen.inert=false;thingsScreen.setAttribute('aria-hidden','false');thingsScreen.scrollTop=0;honourView.classList.add('show-projects','projects-direct','is-open');document.body.classList.add('honour-open');backToHonour.focus()}
-function closeHonourWall(){if(honourTimer){clearInterval(honourTimer);honourTimer=null}honourPlaying=false;document.getElementById('honourPlay').textContent='▶';honourView.classList.remove('is-open','show-projects','projects-direct');honourView.setAttribute('aria-hidden','true');honourView.inert=true;honourGalleryScreen.inert=false;honourGalleryScreen.setAttribute('aria-hidden','false');thingsScreen.inert=true;thingsScreen.setAttribute('aria-hidden','true');document.body.classList.remove('honour-open');honourReturnFocus?.focus()}
-thingsTriggerButton?.addEventListener('click',openThingsFromMilestones);backToHonour.addEventListener('click',closeHonourWall);honourOpenButton?.addEventListener('click',openHonourWall);honourCloseButton.addEventListener('click',closeHonourWall);document.getElementById('honourPrev').addEventListener('click',()=>{activeHonourIndex=(activeHonourIndex+honourCards.length-1)%honourCards.length;positionHonourCards()});document.getElementById('honourNext').addEventListener('click',()=>{activeHonourIndex=(activeHonourIndex+1)%honourCards.length;positionHonourCards()});honourCards.forEach((card,index)=>card.addEventListener('click',()=>{activeHonourIndex=index;positionHonourCards()}));window.addEventListener('resize',()=>{if(honourView.classList.contains('is-open'))positionHonourCards()});const honourPlayButton=document.getElementById('honourPlay');const honourExpandButton=document.getElementById('honourExpand');honourPlayButton.addEventListener('click',()=>{if(honourTimer){clearInterval(honourTimer);honourTimer=null;honourPlaying=false;honourPlayButton.textContent='▶';honourPlayButton.setAttribute('aria-label','Play milestone carousel')}else{honourPlaying=true;honourPlayButton.textContent='Ⅱ';honourPlayButton.setAttribute('aria-label','Pause milestone carousel');honourTimer=setInterval(()=>{activeHonourIndex=(activeHonourIndex+1)%honourCards.length;positionHonourCards()},1300)}});honourExpandButton.addEventListener('click',async()=>{try{if(!document.fullscreenElement){await honourView.requestFullscreen()}else{await document.exitFullscreen()}}catch(error){honourView.classList.toggle('is-expanded')}});document.addEventListener('fullscreenchange',()=>honourExpandButton.setAttribute('aria-label',document.fullscreenElement?'Exit expanded view':'Expand Wall of Honour'));document.addEventListener('keydown',event=>{if(!honourView.classList.contains('is-open'))return;if(honourView.classList.contains('show-projects')){if(event.key==='Escape'){event.preventDefault();closeHonourWall()}return}if(event.key==='Escape'){event.preventDefault();closeHonourWall()}else if(event.key==='ArrowRight'){activeHonourIndex=(activeHonourIndex+1)%honourCards.length;positionHonourCards()}else if(event.key==='ArrowLeft'){activeHonourIndex=(activeHonourIndex+honourCards.length-1)%honourCards.length;positionHonourCards()}});const beyondSection=document.getElementById('beyondScreen');
+function closeHonourWall(restoreFocus=true){if(honourTimer){clearInterval(honourTimer);honourTimer=null}honourPlaying=false;document.getElementById('honourPlay').textContent='▶';honourView.classList.remove('is-open','show-projects','projects-direct');honourView.setAttribute('aria-hidden','true');honourView.inert=true;honourGalleryScreen.inert=false;honourGalleryScreen.setAttribute('aria-hidden','false');thingsScreen.inert=true;thingsScreen.setAttribute('aria-hidden','true');document.body.classList.remove('honour-open');if(restoreFocus)honourReturnFocus?.focus()}
+thingsTriggerButton?.addEventListener('click',openThingsFromMilestones);backToHonour.addEventListener('click',()=>{closeHonourWall(false);showAbout();const aboutPage=document.getElementById('aboutPage');aboutPage?.scrollTo({top:0,behavior:motionReduced?'auto':'smooth'})});const honourWallAboutButton=document.getElementById('honourWallAbout');honourWallAboutButton?.addEventListener('click',()=>{closeHonourWall(false);showAbout();const aboutPage=document.getElementById('aboutPage');aboutPage?.scrollTo({top:0,behavior:motionReduced?'auto':'smooth'})});honourOpenButton?.addEventListener('click',openHonourWall);honourCloseButton?.addEventListener('click',closeHonourWall);document.getElementById('honourPrev').addEventListener('click',()=>{activeHonourIndex=(activeHonourIndex+honourCards.length-1)%honourCards.length;positionHonourCards()});document.getElementById('honourNext').addEventListener('click',()=>{activeHonourIndex=(activeHonourIndex+1)%honourCards.length;positionHonourCards()});honourCards.forEach((card,index)=>card.addEventListener('click',()=>{activeHonourIndex=index;positionHonourCards()}));window.addEventListener('resize',()=>{if(honourView.classList.contains('is-open'))positionHonourCards()});const honourPlayButton=document.getElementById('honourPlay');const honourExpandButton=document.getElementById('honourExpand');honourPlayButton.addEventListener('click',()=>{if(honourTimer){clearInterval(honourTimer);honourTimer=null;honourPlaying=false;honourPlayButton.textContent='▶';honourPlayButton.setAttribute('aria-label','Play milestone carousel')}else{honourPlaying=true;honourPlayButton.textContent='Ⅱ';honourPlayButton.setAttribute('aria-label','Pause milestone carousel');honourTimer=setInterval(()=>{activeHonourIndex=(activeHonourIndex+1)%honourCards.length;positionHonourCards()},1300)}});honourExpandButton.addEventListener('click',async()=>{try{if(!document.fullscreenElement){await honourView.requestFullscreen()}else{await document.exitFullscreen()}}catch(error){honourView.classList.toggle('is-expanded')}});document.addEventListener('fullscreenchange',()=>{honourExpandButton.setAttribute('aria-label',document.fullscreenElement?'Exit expanded view':'Expand Wall of Honour');if(honourView.classList.contains('is-open'))positionHonourCards()});document.addEventListener('keydown',event=>{if(!honourView.classList.contains('is-open'))return;if(honourView.classList.contains('show-projects')){if(event.key==='Escape'){event.preventDefault();closeHonourWall()}return}if(event.key==='Escape'){event.preventDefault();closeHonourWall()}else if(event.key==='ArrowRight'){activeHonourIndex=(activeHonourIndex+1)%honourCards.length;positionHonourCards()}else if(event.key==='ArrowLeft'){activeHonourIndex=(activeHonourIndex+honourCards.length-1)%honourCards.length;positionHonourCards()}});const beyondSection=document.getElementById('beyondScreen');
 const beyondOpen=document.getElementById('openBeyondEnvelope');
 const beyondContent=document.getElementById('beyondContent');
 function setBeyondOpen(open){
@@ -1192,7 +1555,57 @@ function setBeyondOpen(open){
     beyondSection.scrollIntoView({behavior:'smooth',block:'start'});
   }
 }
-beyondOpen.addEventListener('click',()=>setBeyondOpen(beyondOpen.getAttribute('aria-expanded')!=='true'));const aboutQuestionTitle=document.getElementById('aboutQuestionTitle');
+beyondOpen.addEventListener('click',()=>setBeyondOpen(beyondOpen.getAttribute('aria-expanded')!=='true'));
+const memoryPhotoDialog=document.getElementById('memoryPhotoDialog');
+const memoryPhotoLarge=document.getElementById('memoryPhotoLarge');
+const memoryPhotoCaption=document.getElementById('memoryPhotoCaption');
+const memoryPhotoClose=document.getElementById('memoryPhotoClose');
+const cameraShutter=document.getElementById('cameraShutter');
+const cameraFilmTrack=document.querySelector('.camera-film-track');
+const rollingCamera=document.querySelector('.rolling-camera');
+let shutterFrame=0;
+function openMemoryPhoto(frame){
+  const image=frame.querySelector('img');
+  const caption=frame.querySelector('figcaption');
+  if(!image||!caption)return;
+  memoryPhotoLarge.src=image.currentSrc||image.src;
+  memoryPhotoLarge.alt=image.alt;
+  memoryPhotoCaption.textContent=caption.textContent;
+  cameraFilmTrack?.getAnimations().forEach(animation=>animation.pause());
+  memoryPhotoDialog.showModal();
+  memoryPhotoClose.focus();
+}
+document.querySelectorAll('.camera-film-track .film-frame[role="button"]').forEach(frame=>{
+  frame.addEventListener('click',()=>openMemoryPhoto(frame));
+  frame.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();openMemoryPhoto(frame)}
+  });
+});
+function closeMemoryPhoto(){
+  if(memoryPhotoDialog.open)memoryPhotoDialog.close();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)cameraFilmTrack?.getAnimations().forEach(animation=>animation.play());
+}
+memoryPhotoClose.addEventListener('click',closeMemoryPhoto);
+memoryPhotoDialog.addEventListener('close',()=>{
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)cameraFilmTrack?.getAnimations().forEach(animation=>animation.play());
+});
+memoryPhotoDialog.addEventListener('click',event=>{if(event.target===memoryPhotoDialog)closeMemoryPhoto()});
+cameraShutter.addEventListener('click',()=>{
+  shutterFrame=(shutterFrame+1)%6;
+  const rollAnimation=cameraFilmTrack?.getAnimations()[0];
+  if(rollAnimation){
+    const frameDuration=5000;
+    rollAnimation.currentTime=(Number(rollAnimation.currentTime)||0)+frameDuration;
+    rollAnimation.play();
+  }else if(cameraFilmTrack){
+    cameraFilmTrack.style.transform=`translateY(${-172*shutterFrame}px)`;
+  }
+  rollingCamera.classList.remove('is-flashing');
+  void rollingCamera.offsetWidth;
+  rollingCamera.classList.add('is-flashing');
+  window.setTimeout(()=>rollingCamera.classList.remove('is-flashing'),500);
+});
+const aboutQuestionTitle=document.getElementById('aboutQuestionTitle');
 const aboutQuestionAnswer=document.getElementById('aboutQuestionAnswer');
 const aboutQuestionButtons=[...document.querySelectorAll('.question-prompt')];
 aboutQuestionButtons.forEach(button=>button.addEventListener('click',()=>{
@@ -1373,9 +1786,9 @@ function buildEgPreviewDocument(page){
     wall.setAttribute('aria-hidden','false');
     const wallCards=[...wall.querySelectorAll('.honour-card')];
     const radiusX=Math.min(1200*.37,520),radiusY=Math.min(760*.23,178);
-    wallCards.forEach((card,cardIndex)=>{const angle=(cardIndex/wallCards.length)*Math.PI*2+Math.PI/2;const x=Math.cos(angle)*radiusX;const y=Math.sin(angle)*radiusY;const depth=Math.sin(angle)*120;const scale=.78+((Math.sin(angle)+1)/2)*.22;card.style.zIndex=String(Math.round((Math.sin(angle)+1)*10));card.style.opacity='1';card.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+depth+'px) rotateY('+(-Math.cos(angle)*24)+'deg) scale('+scale+')'});
-    const closeButton=document.getElementById('closeHonourWall').cloneNode(true);
-    pageMarkup='<section class="honour-view is-open" id="honourView" aria-hidden="false">'+closeButton.outerHTML+wall.outerHTML+'</section>';
+    wallCards.forEach((card,cardIndex)=>{const angle=(cardIndex/wallCards.length)*Math.PI*2+Math.PI/2;const x=Math.cos(angle)*radiusX;const y=Math.sin(angle)*radiusY;const depth=Math.sin(angle)*120;const scale=.78+((Math.sin(angle)+1)/2)*.22;card.style.zIndex=String(Math.max(1,Math.round((Math.sin(angle)+1)*10)));card.style.opacity='1';card.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+depth+'px) rotateY('+(-Math.cos(angle)*24)+'deg) scale('+scale+')'});
+
+    pageMarkup='<section class="honour-view is-open" id="honourView" aria-hidden="false">'+wall.outerHTML+'</section>';
   }else if(page.target==='aboutStory'){
     const about=document.getElementById('aboutStory').cloneNode(true);
     const portrait=about.querySelector('#aboutPortrait');
@@ -1453,7 +1866,7 @@ function addExplorePageButton(container,button=null){
   return exploreButton;
 }
 const pageButtonTargets=[document.getElementById('photos'),document.getElementById('aboutPage'),...explorePageSections,document.getElementById('honourView')].filter(Boolean);
-pageButtonTargets.forEach(page=>addExplorePageButton(page,page.querySelector('#exploreFromSkills')));
+pageButtonTargets.filter(page=>page.id!=='honourView'&&page.id!=='photos').forEach(page=>addExplorePageButton(page,page.querySelector('#exploreFromSkills, #honourExplorePage')));addExplorePageButton(honourView,document.getElementById('honourExplorePage'));addExplorePageButton(honourView,document.getElementById('honourWallExplorePage'));
 function closeExploreGallery(){
   exploreGallery.classList.remove('is-open');
   window.setTimeout(()=>{exploreGallery.hidden=true},300);
@@ -1463,6 +1876,7 @@ function revealExplorePage(index){
   resetStandalonePages();
   if(page.art==='projects'){openThingsFromMilestones();return}
   if(page.art==='honour'){openHonourWall();honourReturnFocus=exploreOpenButton;return}
+  if(honourView.classList.contains('is-open'))closeHonourWall(false);
   const target=document.getElementById(page.target);
   if(explorePageSections.includes(target)){openStandalonePage(target);return}
   const aboutPage=document.getElementById('aboutPage');
@@ -1472,30 +1886,96 @@ function goToExplorePage(index,sourceCard=null){
   const page=explorePages[index];
   if(!page||exploreNavigationLocked)return;
   exploreNavigationLocked=true;
-  window.setTimeout(()=>{exploreNavigationLocked=false},1050);
   const pageCard=sourceCard||(!exploreGallery.hidden?egRing.querySelector('.eg-card[data-page-index="'+index+'"]'):null);
   const bounds=pageCard?.getBoundingClientRect();
-  let opening=null;
-  if(!motionReduced&&bounds&&bounds.width>16&&bounds.height>16){
-    opening=document.createElement('div');
-    opening.className='eg-page-opening';
-    opening.setAttribute('aria-hidden','true');
-    opening.innerHTML=pageCard.innerHTML;
-    opening.style.setProperty('--open-x',bounds.left+'px');
-    opening.style.setProperty('--open-y',bounds.top+'px');
-    opening.style.setProperty('--open-w',bounds.width+'px');
-    opening.style.setProperty('--open-h',bounds.height+'px');
-    opening.style.setProperty('--open-tilt',index%2?'2deg':'-2deg');
-    document.body.append(opening);
-    const sourceFrame=pageCard.querySelector('iframe');
-    const openingFrame=opening.querySelector('iframe');
-    if(sourceFrame?.srcdoc&&openingFrame&&!openingFrame.srcdoc)openingFrame.srcdoc=sourceFrame.srcdoc;
-    void opening.offsetWidth;
-    requestAnimationFrame(()=>opening.classList.add('is-opening'));
+  const useDirectNavigation=motionReduced||window.matchMedia('(max-width:760px)').matches||typeof Element.prototype.animate!=='function'||!bounds||bounds.width<16||bounds.height<16;
+  if(useDirectNavigation){
+    closeExploreGallery();
+    revealExplorePage(index);
+    exploreNavigationLocked=false;
+    return;
   }
-  closeExploreGallery();
-  revealExplorePage(index);
-  if(opening)window.setTimeout(()=>{opening.classList.add('is-leaving');window.setTimeout(()=>opening.remove(),260)},720);
+
+  egRing.style.animationPlayState='paused';
+  exploreGallery.classList.add('is-choosing');
+  pageCard.classList.add('is-chosen');
+
+  const [,accent]=egColors[page.kind]||egColors.about;
+  const launch=document.createElement('div');
+  launch.className='eg-launch';
+  launch.setAttribute('aria-hidden','true');
+  launch.innerHTML='<div class="eg-launch-bar"><i></i><i></i><i></i><em></em><span class="eg-launch-load" style="--a:'+accent+'"></span></div><div class="eg-launch-view"><iframe title="" sandbox="allow-same-origin"></iframe></div><span class="eg-launch-glare"></span>';
+  launch.querySelector('.eg-launch-bar em').textContent='sandra / '+page.kind;
+  const frame=launch.querySelector('iframe');
+  const sourceFrame=pageCard.querySelector('iframe');
+  frame.srcdoc=sourceFrame?.srcdoc||buildEgPreviewDocument(page);
+  Object.assign(launch.style,{left:bounds.left+'px',top:bounds.top+'px',width:bounds.width+'px',height:bounds.height+'px'});
+  document.body.append(launch);
+
+  const view=launch.querySelector('.eg-launch-view');
+  const fitPreview=()=>{
+    if(!view.clientWidth||!view.clientHeight)return;
+    const scale=Math.min(view.clientWidth/1200,view.clientHeight/760);
+    frame.style.transform='scale('+scale+')';
+  };
+  const resizeObserver=new ResizeObserver(fitPreview);
+  resizeObserver.observe(view);
+  fitPreview();
+
+  const W=window.innerWidth,H=window.innerHeight,px=value=>value+'px';
+  const liftW=Math.min(W*.62,bounds.width*1.7);
+  const liftH=liftW*(bounds.height/bounds.width);
+  const liftL=(W-liftW)/2,liftT=(H-liftH)/2-H*.03;
+  const centerX=bounds.left+bounds.width/2;
+  const angle=Math.max(-40,Math.min(40,((centerX-W/2)/(W/2))*-38));
+  const duration=1550;
+
+  const launchAnimation=launch.animate([
+    {left:px(bounds.left),top:px(bounds.top),width:px(bounds.width),height:px(bounds.height),borderRadius:'6px',transform:'perspective(1400px) rotateY('+angle+'deg)',boxShadow:'0 20px 40px rgba(0,0,0,.5)',easing:'cubic-bezier(.2,.8,.2,1)'},
+    {offset:.38,left:px(liftL),top:px(liftT),width:px(liftW),height:px(liftH),borderRadius:'12px',transform:'perspective(1400px) rotateY(0deg) rotateX(7deg) translateZ(40px)',boxShadow:'0 60px 120px rgba(0,0,0,.75)',easing:'ease-in-out'},
+    {offset:.52,left:px(liftL),top:px(liftT),width:px(liftW),height:px(liftH),borderRadius:'12px',transform:'perspective(1400px) rotateY(0deg) rotateX(0deg) translateZ(60px)',boxShadow:'0 70px 140px rgba(0,0,0,.8)',easing:'cubic-bezier(.75,0,.2,1)'},
+    {left:'0px',top:'0px',width:px(W),height:px(H),borderRadius:'0px',transform:'perspective(1400px) rotateX(0deg) translateZ(0px)',boxShadow:'0 0 0 rgba(0,0,0,0)'}
+  ],{duration,fill:'forwards'});
+
+  launch.querySelector('.eg-launch-glare').animate(
+    [{transform:'translateX(-130%)'},{offset:.2,transform:'translateX(-130%)'},{offset:.55,transform:'translateX(130%)'},{transform:'translateX(130%)'}],
+    {duration,fill:'forwards'}
+  );
+  launch.querySelector('.eg-launch-load').animate(
+    [{width:'0%'},{offset:.35,width:'0%'},{offset:.6,width:'100%'},{width:'100%'}],
+    {duration,fill:'forwards'}
+  );
+  launch.querySelector('.eg-launch-bar').animate(
+    [{height:'22px',opacity:1},{offset:.6,height:'22px',opacity:1},{height:'0px',opacity:0}],
+    {duration,fill:'forwards',easing:'ease-in'}
+  );
+
+  launchAnimation.finished.then(()=>{
+    revealExplorePage(index);
+    closeExploreGallery();
+    window.setTimeout(()=>{
+      exploreGallery.classList.remove('is-choosing');
+      pageCard.classList.remove('is-chosen');
+      const fade=launch.animate([{opacity:1,filter:'blur(0)',transform:'scale(1)'},{opacity:0,filter:'blur(6px)',transform:'scale(1.03)'}],{duration:360,easing:'ease-out',fill:'forwards'});
+      fade.finished.then(()=>{
+        resizeObserver.disconnect();
+        launch.remove();
+        exploreNavigationLocked=false;
+      }).catch(()=>{
+        resizeObserver.disconnect();
+        launch.remove();
+        exploreNavigationLocked=false;
+      });
+    },320);
+  }).catch(()=>{
+    resizeObserver.disconnect();
+    launch.remove();
+    exploreGallery.classList.remove('is-choosing');
+    pageCard.classList.remove('is-chosen');
+    revealExplorePage(index);
+    closeExploreGallery();
+    exploreNavigationLocked=false;
+  });
 }
 function findExploreCardAtPoint(event){
   const pathCard=event.composedPath().find(node=>node instanceof Element&&node.matches('.eg-card'));
@@ -1566,8 +2046,37 @@ exploreGallery.addEventListener('keydown',event=>{if(event.key==='Escape'){event
   if('IntersectionObserver' in window){new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;start()},{threshold:.15}).observe(section)}else{inView=true;start()}
   draw();
 })();
+</script><script>
+(()=>{
+  const cards=[...document.querySelectorAll('#thingsScreen .things-project-card')];
+  if(!cards.length||!window.matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches)return;
+  cards.forEach(card=>{
+    card.addEventListener('pointermove',event=>{
+      const bounds=card.getBoundingClientRect();
+      const x=(event.clientX-bounds.left)/bounds.width-.5;
+      const y=(event.clientY-bounds.top)/bounds.height-.5;
+      card.style.setProperty('--project-tilt-x',(x*4).toFixed(2)+'deg');
+      card.style.setProperty('--project-tilt-y',(-y*4).toFixed(2)+'deg');
+    });
+    card.addEventListener('pointerleave',()=>{card.style.removeProperty('--project-tilt-x');card.style.removeProperty('--project-tilt-y')});
+  });
+})();
 </script></body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
